@@ -16,7 +16,6 @@ export const profile = {
   /** One-sentence entity description, used in structured data. */
   schemaDescription:
     "Founder's-office operator and GTM strategist with 6+ years building and scaling four early-stage ventures across India, the Maldives, the United States, and the United Kingdom — covering go-to-market execution, cross-border operations, financial operations, fundraising support, and AI consulting and integration.",
-  email: "kmailstation@gmail.com",
   linkedin: "https://www.linkedin.com/in/komalkedarnath",
   location: "India",
   /**

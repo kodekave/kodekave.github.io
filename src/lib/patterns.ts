@@ -710,7 +710,6 @@ const PAGE_PATTERN: Record<string, PatternKind> = {
   research: "contours",
   blog: "halftone",
   services: "schotter",
-  bookshelf: "ridges",
   "cross-border-operations": "julia",
   "founders-office-guide": "penrose",
   "fractional-coo-vs-founders-office": "clifford",

@@ -17,6 +17,7 @@ export default function Masthead({
   lead,
   plate = false,
   pattern,
+  backdrop,
   breadcrumb,
   children,
 }: {
@@ -25,6 +26,8 @@ export default function Masthead({
   lead?: React.ReactNode;
   plate?: boolean;
   pattern?: PatternKind;
+  /** A drawing of the page's own, in place of a pattern. */
+  backdrop?: React.ReactNode;
   /**
    * Visible trail, for pages that also publish a BreadcrumbList. The last
    * entry is the current page and renders as plain text, so pass it without
@@ -94,6 +97,8 @@ export default function Masthead({
           />
         )}
       </div>
+      {/* after the text, so on a narrow screen it falls below it */}
+      {backdrop}
     </section>
   );
 }

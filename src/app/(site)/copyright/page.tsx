@@ -143,10 +143,12 @@ export default function CopyrightPage() {
 
             <h2>Permission, and copies you find</h2>
             <p>
-              To ask for permission, or to tell me my work has been copied, email{" "}
-              <a href={`mailto:${profile.email}`}>{profile.email}</a>. If you
-              believe something here is yours and should be credited or removed,
-              write to the same address.
+              To ask for permission, or to tell me my work has been copied,{" "}
+              <a href="/about/#hello" data-mail="open">
+                email me
+              </a>
+              . If you believe something here is yours and should be credited or
+              removed, tell me the same way.
             </p>
 
             <p>Last updated: 3 December 2026.</p>

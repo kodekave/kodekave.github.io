@@ -79,8 +79,8 @@
   min-height: 44px;
   text-decoration: none;
   color: var(--color-ink-soft);
-  font: 700 0.75rem/1.5 var(--font-sans-stack);
-  letter-spacing: 0.16em;
+  font: 600 0.74rem/1.5 var(--font-sans-stack);
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 .k-nav a:hover {
@@ -252,17 +252,28 @@
   padding-block: 0 52px;
   background: var(--color-paper);
 }
+/* Footer type matches the static pages (see FOOT_CSS in the page generator). */
 .k-foot .k-wrap {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 32px;
+  gap: 0 24px;
   align-items: center;
+}
+.k-foot .k-links a {
+  font: 400 1rem/1.7 var(--font-sans-stack);
+  letter-spacing: 0.005em;
+}
+.k-foot .k-more a {
+  font: 700 0.72rem/1.5 var(--font-sans-stack);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 .k-foot a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--color-ink);
+  color: var(--color-ink-soft);
+  text-decoration-line: underline;
   text-underline-offset: 4px;
   text-decoration-thickness: 1px;
   text-decoration-color: color-mix(in srgb, var(--k-brass) 60%, transparent);
@@ -329,12 +340,12 @@
   font-variant-numeric: lining-nums;
 }
 .k-foot .k-wrap.k-colophon {
-  justify-content: space-between;
-  align-items: baseline;
-  margin-top: 20px;
-  padding-top: 16px;
+  margin-top: 12px;
+  padding-top: 12px;
   border-top: 1px solid var(--color-hair);
-  font: italic 500 1.0625rem/1.5 var(--font-display);
+  font: 600 0.7rem/1.5 var(--font-sans-stack);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--color-ink-faint);
 }
 .k-colophon p {
