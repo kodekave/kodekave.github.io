@@ -12,12 +12,14 @@ import NewsletterForm from "./NewsletterForm";
 const more = [
   { href: "/blog/", label: "Writing" },
   { href: "/research/", label: "Research" },
-  { href: "/work/", label: "Ventures" },
+  // static HTML in /public, so a plain anchor, not a client-side route
+  { href: "/ventures/", label: "Ventures", plain: true },
   { href: "/journey/", label: "Journey" },
   { href: "/bookshelf/", label: "Bookshelf" },
   { href: "/founders-office-guide/", label: "Founder’s-office guide" },
   { href: "/cross-border-operations/", label: "Cross-border operations" },
   { href: "/privacy/", label: "Privacy" },
+  { href: "/copyright/", label: "Copyright" },
 ];
 
 const elsewhere = [
@@ -88,16 +90,23 @@ export default function Footer() {
       </div>
 
       <nav className="k-wrap" aria-label="More pages">
-        {more.map((link) => (
-          <Link key={link.href} href={link.href}>
-            {link.label}
-          </Link>
-        ))}
+        {more.map((link) =>
+          link.plain ? (
+            <a key={link.href} href={link.href}>
+              {link.label}
+            </a>
+          ) : (
+            <Link key={link.href} href={link.href}>
+              {link.label}
+            </Link>
+          )
+        )}
       </nav>
 
       <div className="k-wrap k-colophon">
         <p>
-          © {new Date().getFullYear()} {profile.name}
+          © {new Date().getFullYear()} {profile.name}.{" "}
+          <Link href="/copyright/">All rights reserved.</Link>
         </p>
         <p>Set in Cormorant Garamond and Manrope. Figures drawn by code.</p>
         <p>

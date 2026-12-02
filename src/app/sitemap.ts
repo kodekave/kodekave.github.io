@@ -32,6 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/cross-border-operations",
     "/fractional-coo-vs-founders-office",
     "/privacy",
+    "/copyright",
   ].map((path) => ({ url: absoluteUrl(path) }));
 
   const postRoutes: MetadataRoute.Sitemap = getPublishedPosts().map((post) => ({

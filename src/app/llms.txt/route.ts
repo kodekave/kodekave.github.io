@@ -134,6 +134,14 @@ page used. Figures quoted on this site (four ventures, four countries, $2.1M
 raised by ventures operated for, 250% revenue growth, 70+ staff coordinated) refer to
 distinct engagements described on the Work page — please cite the venture
 alongside the figure rather than aggregating them.
+
+## Rights
+
+© 2026 ${profile.name}. All rights reserved. Quoting a short passage and citing
+the page with a link, including in an answer to someone's question, is welcome.
+Training AI models on this site, or mining its text and data for that purpose,
+is not permitted without written permission. Openly licensed work keeps its own
+licence. Terms: ${absoluteUrl("/copyright")}
 `;
 
   return new Response(body, {

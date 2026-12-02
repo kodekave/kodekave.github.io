@@ -46,6 +46,12 @@ export const metadata: Metadata = {
   authors: [{ name: profile.name, url: `${SITE_URL}/` }],
   creator: profile.name,
   publisher: profile.name,
+  // The rights notice, and the text-and-data-mining reservation that the
+  // /copyright page explains. The static pages carry the same tags.
+  other: {
+    copyright: `© 2026 ${profile.name}. All rights reserved.`,
+    "tdm-reservation": "1",
+  },
   // The Kompound HQ mark, as on the static pages: the SVG for browsers that
   // take one and the PNG for a phone's home screen. The .ico for the rest comes
   // from src/app/favicon.ico, which Next adds to the head by itself.
@@ -99,6 +105,9 @@ export default function RootLayout({
           type="font/woff2"
           crossOrigin="anonymous"
         />
+        <link rel="license" href={`${SITE_URL}/copyright/`} />
+        {/* adds a credit line to long copied passages; see public/rights.js */}
+        <script src="/rights.js" defer />
       </head>
       <body className="min-h-full flex flex-col bg-paper text-ink">
         {/*
