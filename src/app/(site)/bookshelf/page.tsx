@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Masthead from "@/components/Masthead";
 import Reveal from "@/components/Reveal";
+import { LoosePages, WornEdges } from "@/components/WornPaper";
 import { getBookshelf, groupByCategory } from "@/lib/books";
 import { renderMarkdown } from "@/lib/markdown";
 import { absoluteUrl } from "@/lib/site";
@@ -61,14 +62,15 @@ export default function BookshelfPage() {
   );
 
   return (
-    <div>
+    <div className="worn">
+      <WornEdges />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLdScript(graph)}
       />
 
       <Masthead
-        pattern="ridges"
+        backdrop={<LoosePages />}
         label="Bookshelf"
         breadcrumb={[{ name: "Home", href: "/" }, { name: "Bookshelf" }]}
         title={<>What&rsquo;s on the shelf.</>}

@@ -267,9 +267,11 @@ h1 em,:root[data-theme="night"] h1 em{background:none;color:var(--line2);padding
 @keyframes blink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.tw-c.rest::after{animation:none}}
 
-.kk{position:relative;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-decoration:underline dotted var(--brass);text-decoration-thickness:2px;text-underline-offset:5px}
+.kk{position:relative;margin:0;padding:0;border:0;border-bottom:2px dotted var(--brass);background:none;color:inherit;font:inherit;line-height:1.15;cursor:pointer}
 .kk::after{content:"";position:absolute;left:-10px;right:-10px;top:-10px;bottom:-10px}
-.kk:hover,.kk:focus-visible{color:var(--ink);text-decoration-style:solid}
+.kk:hover,.kk:focus-visible{color:var(--ink);border-bottom-style:solid}
+.kk i{display:inline-block;font-style:normal;text-align:center;transition:transform .1s ease-in,opacity .1s ease-in}
+.kk i.fold{transform:perspective(160px) rotateX(-88deg);opacity:.3}
 #roll{width:min(680px,calc(100% - 32px));max-height:min(92vh,760px);overflow:auto;padding:clamp(20px,5vw,48px);border:1px solid var(--rule);background:var(--paper);color:var(--ink);text-align:center}
 #roll[open]{display:flex;flex-direction:column}
 #roll>*{flex:none}
@@ -394,8 +396,8 @@ footer .signoff{flex-wrap:nowrap}</style>
 @font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-latin.woff2) format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Courier Prime";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/courier-prime-latin-ext.woff2) format("woff2");unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Courier Prime";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/courier-prime-latin.woff2) format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-footer .in a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink2);text-underline-offset:4px}footer .in a:hover{color:var(--ink)}footer .more{display:flex;flex-wrap:wrap;gap:0 24px;padding-bottom:8px}footer .more a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink2);text-underline-offset:4px}footer .more a:hover{color:var(--ink)}
-@media (max-width:560px){.nav nav[aria-label="Pages"],nav[aria-label="Main"]{justify-content:space-between;gap:0 6px}.nav nav[aria-label="Pages"] a,nav[aria-label="Main"] a{font-size:.6875rem;letter-spacing:.04em;white-space:nowrap}}</style>
+footer .wrap.foot-links,footer .wrap.foot-more,footer .wrap.foot-end{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:0 24px;margin-top:0;padding-block:0;font-family:var(--sans,var(--font-text))}footer .foot-links a,footer .foot-more a,footer .foot-end a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink2,var(--text-2));text-underline-offset:4px;text-decoration:underline 1px color-mix(in srgb,var(--brass) 60%,transparent)}footer .foot-links a:hover,footer .foot-more a:hover,footer .foot-end a:hover{color:var(--ink,var(--text))}footer .foot-links a{font:400 1rem/1.7 var(--sans,var(--font-text));letter-spacing:.005em;text-transform:none}footer .foot-more a{font:700 .72rem/1.5 var(--sans,var(--font-text));letter-spacing:.14em;text-transform:uppercase}footer .wrap.foot-end{margin-top:12px;padding-top:12px;border-top:1px solid var(--rule);font:600 .7rem/1.5 var(--sans,var(--font-text));letter-spacing:.16em;text-transform:uppercase;color:var(--ink3,var(--text-3))}footer .foot-end p{margin:0}
+button,input,select,textarea{font-family:inherit}nav[aria-label="Main"] a.label{font-weight:600;font-size:.74rem;letter-spacing:.14em;color:var(--text-2)}nav[aria-label="Main"] a.label:hover,nav[aria-label="Main"] a.label[aria-current]{color:var(--text)}@media (max-width:1040px) and (min-width:761px){nav[aria-label="Main"] a.label{letter-spacing:.1em}}@media (max-width:560px){.nav nav[aria-label="Pages"],nav[aria-label="Main"]{justify-content:space-between;gap:0 6px}.nav nav[aria-label="Pages"] a,nav[aria-label="Main"] a.label{font-size:.6875rem;letter-spacing:.04em;white-space:nowrap}}</style>
 </head>
 <body>
 
@@ -416,7 +418,7 @@ footer .in a{display:inline-flex;align-items:center;min-height:44px;color:var(--
     <div class="grid" style="width:100%">
       <div class="hero-copy">
         <h1 data-type><span class="hl-row">Hey.</span> <span class="hl-row">This is Kompound HQ.</span> <span class="hl-row">Welcome.</span></h1>
-        <p class="sub">I’m <button type="button" class="kk" aria-haspopup="dialog" aria-controls="roll">KK</button>. I question everything.</p>
+        <p class="sub">I’m <button type="button" class="kk" aria-label="KK" aria-haspopup="dialog" aria-controls="roll"><i aria-hidden="true">K</i><i aria-hidden="true">K</i></button>. I question everything.</p>
         <p class="hi"><a class="plain" href="#contact">Say hello</a><a class="plain" href="https://github.com/kodekave" target="_blank" rel="noopener noreferrer">GitHub</a><a class="plain" href="https://www.linkedin.com/in/komalkedarnath" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
       </div>
     </div>
@@ -477,7 +479,7 @@ footer .in a{display:inline-flex;align-items:center;min-height:44px;color:var(--
 
 <main id="view-about" hidden></main>
 
-<footer><div class="wrap signoff"><span class="big-mark" role="img" aria-label="Kompound HQ mark, with its three parts numbered"><svg class="kmark" viewBox="-52 -32 202 156" aria-hidden="true" focusable="false"><g><path d="M110.41 41.51A61 61 0 1 1 96.73 10.79" fill="none" stroke="var(--mk)" stroke-width="8.08" stroke-linecap="round"/><circle cx="105.73" cy="25.19" r="12.92" fill="var(--mkn)"/></g><g fill="none" stroke="var(--mk)" stroke-width="13.03" stroke-linecap="round" stroke-linejoin="round"><path d="M30 12V88"/><path d="M30 52A40 40 0 0 0 70 12"/><path d="M30 52L66 88"/></g><path class="mk-l" d="M30 76L-36 108"/><circle class="mk-p" cx="30" cy="76" r="1.8"/><circle class="mk-c" cx="-36" cy="108" r="11"/><text x="-36" y="113" text-anchor="middle">1</text><path class="mk-l" d="M-5.3 24.2L-36 -14"/><circle class="mk-p" cx="-5.3" cy="24.2" r="1.8"/><circle class="mk-c" cx="-36" cy="-14" r="11"/><text x="-36" y="-9" text-anchor="middle">2</text><path class="mk-l" d="M111 17L134 -16"/><circle class="mk-p" cx="111" cy="17" r="1.8"/><circle class="mk-c" cx="134" cy="-16" r="11"/><text x="134" y="-11" text-anchor="middle">3</text></svg></span><p><span>The K is the founder.</span><span>The orbit is the system that compounds around them.</span><span>The node is the one thing in motion.</span></p></div><div class="wrap in"><a href="/dispatch/">Dry Powder Dispatch</a><a href="https://www.linkedin.com/in/komalkedarnath" rel="me noopener">LinkedIn</a><a href="https://github.com/kodekave" rel="me noopener">GitHub</a><a href="https://orcid.org/0000-0003-4980-5945" rel="me noopener">ORCID</a><a href="mailto:kmailstation@gmail.com">Email</a><a href="/feed.xml">RSS</a></div><nav class="wrap more" aria-label="More pages"><a href="/blog/">Writing</a><a href="/research/">Research</a><a href="/ventures/">Ventures</a><a href="/journey/">Journey</a><a href="/bookshelf/">Bookshelf</a><a href="/founders-office-guide/">Founder’s-office guide</a><a href="/cross-border-operations/">Cross-border operations</a><a href="/privacy/">Privacy</a><a href="/copyright/">Copyright</a></nav><div class="wrap in"><span class="label">© 2026 Komal Kedarnath. <a href="/copyright/">All rights reserved.</a></span></div></footer>
+<footer><div class="wrap signoff"><span class="big-mark" role="img" aria-label="Kompound HQ mark, with its three parts numbered"><svg class="kmark" viewBox="-52 -32 202 156" aria-hidden="true" focusable="false"><g><path d="M110.41 41.51A61 61 0 1 1 96.73 10.79" fill="none" stroke="var(--mk)" stroke-width="8.08" stroke-linecap="round"/><circle cx="105.73" cy="25.19" r="12.92" fill="var(--mkn)"/></g><g fill="none" stroke="var(--mk)" stroke-width="13.03" stroke-linecap="round" stroke-linejoin="round"><path d="M30 12V88"/><path d="M30 52A40 40 0 0 0 70 12"/><path d="M30 52L66 88"/></g><path class="mk-l" d="M30 76L-36 108"/><circle class="mk-p" cx="30" cy="76" r="1.8"/><circle class="mk-c" cx="-36" cy="108" r="11"/><text x="-36" y="113" text-anchor="middle">1</text><path class="mk-l" d="M-5.3 24.2L-36 -14"/><circle class="mk-p" cx="-5.3" cy="24.2" r="1.8"/><circle class="mk-c" cx="-36" cy="-14" r="11"/><text x="-36" y="-9" text-anchor="middle">2</text><path class="mk-l" d="M111 17L134 -16"/><circle class="mk-p" cx="111" cy="17" r="1.8"/><circle class="mk-c" cx="134" cy="-16" r="11"/><text x="134" y="-11" text-anchor="middle">3</text></svg></span><p><span>The K is the founder.</span><span>The orbit is the system that compounds around them.</span><span>The node is the one thing in motion.</span></p></div><div class="wrap foot-links"><a href="/dispatch/">Dry Powder Dispatch</a><a href="https://www.linkedin.com/in/komalkedarnath" rel="me noopener">LinkedIn</a><a href="https://github.com/kodekave" rel="me noopener">GitHub</a><a href="https://orcid.org/0000-0003-4980-5945" rel="me noopener">ORCID</a><a href="/about/#hello" data-mail="open">Email</a><a href="/feed.xml">RSS</a></div><nav class="wrap foot-more" aria-label="More pages"><a href="/blog/">Writing</a><a href="/research/">Research</a><a href="/ventures/">Ventures</a><a href="/journey/">Journey</a><a href="/bookshelf/">Bookshelf</a><a href="/founders-office-guide/">Founder’s-office guide</a><a href="/cross-border-operations/">Cross-border operations</a><a href="/privacy/">Privacy</a><a href="/copyright/">Copyright</a></nav><div class="wrap foot-end"><p>© 2026 Komal Kedarnath. <a href="/copyright/">All rights reserved.</a></p></div></footer>
 <button class="orbit-top" type="button" aria-label="Back to top" hidden><svg class="kmark" viewBox="-20 -20 140 140" aria-hidden="true" focusable="false"><g class="orb"><path d="M110.41 41.51A61 61 0 1 1 96.73 10.79" fill="none" stroke="var(--mk)" stroke-width="8.08" stroke-linecap="round"/><circle cx="105.73" cy="25.19" r="12.92" fill="var(--mkn)"/></g><g fill="none" stroke="var(--mk)" stroke-width="13.03" stroke-linecap="round" stroke-linejoin="round"><path d="M30 12V88"/><path d="M30 52A40 40 0 0 0 70 12"/><path d="M30 52L66 88"/></g></svg></button>
 
 <script>
@@ -808,8 +810,20 @@ setTimeout(tick,350);
 
 (function(){
 var roll=document.getElementById('roll');if(!roll||!roll.showModal)return;
-function open(){if(!roll.open){roll.showModal();roll.scrollTop=0}}
+var found=false;
+function open(){found=true;if(!roll.open){roll.showModal();roll.scrollTop=0}}
 [].slice.call(document.querySelectorAll('.kk')).forEach(function(b){b.addEventListener('click',open)});
+// the hint: every few seconds KK runs through other double initials and lands back on KK.
+// Six times at most; it holds still on hover or focus and stops once the list has been opened.
+var hint=document.querySelector('.kk'),turns=0;
+if(hint&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+var tiles=[].slice.call(hint.querySelectorAll('i'));
+var flip=function(el,ch){el.classList.add('fold');setTimeout(function(){el.textContent=ch;el.classList.remove('fold')},110)};
+var burst=function(){if(found||turns>=6)return;setTimeout(burst,8000);
+if(document.hidden||roll.open||hint.matches(':hover,:focus-visible'))return;
+if(!turns++){tiles.forEach(function(t){t.style.width=t.getBoundingClientRect().width+'px'})}
+['P','B','R','S','K'].forEach(function(c,n){setTimeout(function(){flip(tiles[0],c)},n*260);setTimeout(function(){flip(tiles[1],c)},n*260+90)})};
+setTimeout(burst,4800)}
 roll.addEventListener('click',function(e){if(e.target!==roll)return;var r=roll.getBoundingClientRect();
 if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)roll.close()});
 var last=0;addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;

@@ -58,8 +58,11 @@ export default function PrivacyPage() {
             <p>
               komalkedarnath.wiki is run by me, {profile.name}, from India. If
               anything on this page is unclear, or you want something of yours
-              removed, email me at{" "}
-              <a href={`mailto:${profile.email}`}>{profile.email}</a>.
+              removed,{" "}
+              <a href="/about/#hello" data-mail="open">
+                email me
+              </a>
+              .
             </p>
 
             <h2>What the site collects</h2>

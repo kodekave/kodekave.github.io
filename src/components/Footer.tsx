@@ -26,7 +26,8 @@ const elsewhere = [
   { href: profile.linkedin, label: "LinkedIn", me: true },
   { href: "https://github.com/kodekave", label: "GitHub", me: true },
   { href: "https://orcid.org/0000-0003-4980-5945", label: "ORCID", me: true },
-  { href: `mailto:${profile.email}`, label: "Email", me: false },
+  // no address in the page: /rights.js opens the mail app when this is clicked
+  { href: "/about/#hello", label: "Email", me: false, mail: "open" },
   { href: "/feed.xml", label: "RSS", me: false },
 ];
 
@@ -49,7 +50,7 @@ export default function Footer() {
             Notes on founder&rsquo;s-office operations, GTM strategy, and building across
             borders &mdash; sent when there&rsquo;s something worth saying, not on a schedule.
           </p>
-          <div className="mx-auto mt-9 max-w-md">
+          <div className="mt-9">
             <NewsletterForm />
           </div>
         </div>
@@ -69,12 +70,13 @@ export default function Footer() {
         </p>
       </div>
 
-      <div className="k-wrap">
+      <div className="k-wrap k-links">
         <a href="/dispatch/">Dry Powder Dispatch</a>
         {elsewhere.map((link) => (
           <a
             key={link.label}
             href={link.href}
+            data-mail={link.mail}
             {...(link.href.startsWith("http")
               ? {
                   target: "_blank",
@@ -89,7 +91,7 @@ export default function Footer() {
         ))}
       </div>
 
-      <nav className="k-wrap" aria-label="More pages">
+      <nav className="k-wrap k-more" aria-label="More pages">
         {more.map((link) =>
           link.plain ? (
             <a key={link.href} href={link.href}>

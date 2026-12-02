@@ -20,6 +20,31 @@
     e.preventDefault();
   });
 
+  // The email address is never written into a page. It is put together only
+  // when a visitor asks to write or to copy it: <a data-mail="open"> and
+  // <button data-mail="copy">. This keeps it from address harvesters that read
+  // pages; it cannot stop a person, or a program that runs this script.
+  window.siteMail = function () {
+    var back = function (s) { return atob(s).split("").reverse().join(""); };
+    return back("bm9pdGF0c2xpYW1r") + String.fromCharCode(64) + back("bW9jLmxpYW1n");
+  };
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target.closest("[data-mail]") : null;
+    if (!t) return;
+    var how = t.getAttribute("data-mail");
+    if (how === "open") {
+      e.preventDefault();
+      location.href = "mailto:" + window.siteMail();
+    } else if (how === "copy" && navigator.clipboard) {
+      var label = t.getAttribute("data-label") || t.textContent;
+      t.setAttribute("data-label", label);
+      navigator.clipboard.writeText(window.siteMail()).then(function () {
+        t.textContent = "Copied";
+        setTimeout(function () { t.textContent = label; }, 1600);
+      });
+    }
+  });
+
   // pictures and drawings are not dragged off the page
   document.addEventListener("dragstart", function (e) {
     var t = e.target;
