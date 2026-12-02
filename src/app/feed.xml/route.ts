@@ -48,6 +48,7 @@ ${post.tags.map((t) => `      <category>${esc(t)}</category>`).join("\n")}
       "Essays and guides on founder's-office operations, GTM strategy, and scaling startups across borders."
     )}</description>
     <language>en</language>
+    <copyright>${esc(`© 2026 ${profile.name}. All rights reserved. ${SITE_URL}/copyright/`)}</copyright>
     <lastBuildDate>${new Date(updated).toUTCString()}</lastBuildDate>
 ${items}
   </channel>

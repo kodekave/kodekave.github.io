@@ -164,6 +164,10 @@ export function websiteSchema() {
     inLanguage: "en",
     publisher: { "@id": PERSON_ID },
     author: { "@id": PERSON_ID },
+    copyrightHolder: { "@id": PERSON_ID },
+    copyrightYear: 2026,
+    copyrightNotice: `© 2026 ${profile.name}. All rights reserved.`,
+    license: absoluteUrl("/copyright"),
   };
 }
 

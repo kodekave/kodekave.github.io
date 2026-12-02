@@ -3,10 +3,10 @@ import ThemeToggle from "@/components/ThemeToggle";
 
 /**
  * The header, as on the static pages (Home, Services, About, Playbook,
- * Dispatch): the Kompound HQ logo, the four pages, the Night / Day switch and
- * one button. All four pages are static HTML in /public, so these are plain
+ * Dispatch): the Kompound HQ logo, the five pages, the Night / Day switch and
+ * one button. All five pages are static HTML in /public, so these are plain
  * links and a click is a full page load, the same as between the static pages.
- * Writing, Research, Ventures and the rest stay one click away in the footer.
+ * Writing, Research and the rest stay one click away in the footer.
  */
 export default function Nav() {
   return (
@@ -22,6 +22,7 @@ export default function Nav() {
         <nav className="k-nav" aria-label="Main">
           <a href="/services/">Services</a>
           <a href="/about/">About</a>
+          <a href="/ventures/">Ventures</a>
           <a href="/playbook/">Playbook</a>
           <a href="/dispatch/" aria-label="Dry Powder Dispatch">
             <span className="k-pre">Dry Powder&nbsp;</span>Dispatch

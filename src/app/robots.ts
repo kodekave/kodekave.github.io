@@ -6,22 +6,35 @@ export const dynamic = "force-static";
 /**
  * robots.txt
  *
- * Everything is allowed, including the AI crawlers, because the goal here is
- * citation: being quoted by ChatGPT, Perplexity or Google's AI surfaces is
- * distribution for a personal brand, not leakage. Blocking GPTBot and friends
- * would remove the site from exactly the answers it should appear in.
+ * Search engines and the crawlers that fetch a page to answer a question and
+ * link to it (OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot,
+ * Claude-User) stay allowed: being cited is distribution. The crawlers below
+ * collect text to train models, which the /copyright page does not permit, so
+ * they are asked to stay out. Google-Extended also covers grounding in the
+ * Gemini apps; Google Search itself is not affected by it.
  *
- * To opt out later, add per-agent rules here — but note that blocking a
- * training crawler (GPTBot, ClaudeBot, Google-Extended) and blocking a
- * retrieval crawler (OAI-SearchBot, PerplexityBot) have different effects:
- * the second one removes you from live answers, the first does not.
+ * robots.txt is a request. A crawler that ignores it is not stopped.
  */
+const TRAINING_CRAWLERS = [
+  "GPTBot",
+  "ClaudeBot",
+  "Google-Extended",
+  "CCBot",
+  "Applebot-Extended",
+  "meta-externalagent",
+  "Bytespider",
+];
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
         userAgent: "*",
         allow: "/",
+      },
+      {
+        userAgent: TRAINING_CRAWLERS,
+        disallow: "/",
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

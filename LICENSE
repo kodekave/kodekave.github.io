@@ -1,0 +1,22 @@
+Copyright (c) 2026 Komal Kedarnath. All rights reserved.
+
+This repository holds the source of https://komalkedarnath.wiki. It is public so
+that the site can be built and served from it. No licence is granted to copy,
+modify, publish, distribute, sell or otherwise reuse the writing, drawings,
+diagrams, animations, page design, code, photographs or other work by Komal
+Kedarnath in it, and no part of it may be used to train AI models or be mined as
+text or data for that purpose, without prior written permission.
+
+Not covered by this notice, and subject to their own terms:
+
+- Facts, public information, quotations and linked source material.
+- Names, logos and trademarks belonging to others.
+- The typefaces in public/fonts (SIL Open Font License).
+- Third-party open-source code, including everything under any "vendor"
+  directory and the packages listed in package.json.
+- The TYCHO-6 lunar rover code, CAD, drawings and documents, released under the
+  Apache License 2.0 at https://github.com/kodekave/tycho-lunar-rover, including
+  the copies of them served from public/lunar-rover.
+- Any other work that carries its own licence notice.
+
+The full terms for the website are at https://komalkedarnath.wiki/copyright/
