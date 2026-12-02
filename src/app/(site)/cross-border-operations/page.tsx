@@ -194,12 +194,9 @@ export default function CrossBorderOperationsPage() {
             </h2>
             <p className="mt-5 leading-[1.75] text-ink-soft">
               Cross-border market entry is one of the{" "}
-              <Link
-                href="/services"
-                className="ref"
-              >
+              <a href="/services/" className="ref">
                 engagements I take on
-              </Link>
+              </a>
               . The longer narrative version of this is in{" "}
               <Link
                 href="/blog/running-ops-across-four-countries"

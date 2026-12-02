@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Arrow from "@/components/Arrow";
 import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
@@ -33,10 +32,11 @@ export default function NotFound() {
               This page could not be found.
             </p>
             <div className="mt-10">
-              <Link href="/" className="btn btn-ink">
+              {/* Plain anchor: Home is a static file, not a Next route. */}
+              <a href="/" className="btn btn-ink">
                 Back to the start
                 <Arrow className="btn-arrow" />
-              </Link>
+              </a>
             </div>
           </div>
         </section>

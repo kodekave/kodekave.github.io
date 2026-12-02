@@ -105,9 +105,10 @@ export default async function BlogPostPage({
                 <nav aria-label="Breadcrumb" className="label text-ink-faint">
                   <ol className="flex flex-wrap items-center gap-2.5">
                     <li>
-                      <Link href="/" className="link-rule">
+                      {/* Plain anchors: Home, About and Services are static files. */}
+                      <a href="/" className="link-rule">
                         Home
-                      </Link>
+                      </a>
                     </li>
                     <li aria-hidden="true">/</li>
                     <li>
@@ -136,9 +137,9 @@ export default async function BlogPostPage({
                   <span>{post.reading_minutes} min read</span>
                   <span aria-hidden="true" className="h-3 w-px bg-hair" />
                   {/* Named author on the page, not just in schema — a basic E-E-A-T signal. */}
-                  <Link href="/about" className="link-rule">
+                  <a href="/about/" className="link-rule">
                     {profile.name}
-                  </Link>
+                  </a>
                 </div>
 
                 {post.tags.length > 0 && (
@@ -230,9 +231,9 @@ export default async function BlogPostPage({
                   the four ventures I have run a founder&rsquo;s office for
                 </Link>
                 , or{" "}
-                <Link href="/services" className="ref">
+                <a href="/services/" className="ref">
                   how I work with founders
-                </Link>
+                </a>
                 .
               </p>
             </Reveal>

@@ -218,12 +218,9 @@ export default function FoundersOfficeGuidePage() {
             </h2>
             <p className="mt-5 leading-[1.75] text-ink-soft">
               I do this work for early-stage founders —{" "}
-              <Link
-                href="/services"
-                className="ref"
-              >
+              <a href="/services/" className="ref">
                 here is what an engagement covers
-              </Link>
+              </a>
               . Or read{" "}
               <Link
                 href="/blog/what-a-founders-office-actually-is"
