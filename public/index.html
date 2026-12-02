@@ -276,7 +276,7 @@ h1 em,:root[data-theme="night"] h1 em{background:none;color:var(--line2);padding
 #roll>ul{flex:0 1 auto;min-height:120px;overflow:auto;align-content:flex-start}
 #roll::backdrop{background:rgba(5,9,7,.74)}
 #roll h2{margin:0;font:500 clamp(2rem,4.4vw,3rem)/1.15 var(--serif)}
-#roll ul{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margin:28px 0 0;padding:0;list-style:none;font:500 clamp(1.15rem,2.2vw,1.4rem)/1.5 var(--serif);color:var(--ink3)}
+#roll ul{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margin:28px 0 0;padding:0 14px;list-style:none;font:500 clamp(1.15rem,2.2vw,1.4rem)/1.5 var(--serif);color:var(--ink3)}
 #roll li b{font-weight:600;font-size:1.28em;color:var(--ink)}
 #roll .me{margin:34px 0 0;font:500 clamp(1.8rem,4.2vw,2.8rem)/1.35 var(--serif)}
 #roll .me strong{display:inline-block;padding:0 .18em;font-weight:600;background:var(--neon);color:var(--on-neon)}
@@ -284,7 +284,7 @@ h1 em,:root[data-theme="night"] h1 em{background:none;color:var(--line2);padding
 #roll .shut:hover{border-color:var(--ink)}
 @media (max-width:600px){#roll ul{gap:2px 16px;margin-top:16px;font-size:1.02rem}#roll .me{margin-top:18px}#roll .shut{margin-top:16px}}
 @keyframes roll-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:no-preference){#roll[open] li,#roll[open] .me{animation:roll-in .4s ease both;animation-delay:calc(var(--i)*70ms)}}
+@media (prefers-reduced-motion:no-preference){#roll[open] li,#roll[open] .me{animation:roll-in .4s ease both;animation-delay:calc(var(--i)*40ms)}}
 
 #stage-galaxy{height:125vh}
 .hi{display:flex;flex-wrap:wrap;align-items:center;gap:10px 30px;margin:34px 0 0}
@@ -421,8 +421,8 @@ footer .in a{display:inline-flex;align-items:center;min-height:44px;color:var(--
 
   <dialog id="roll" aria-labelledby="roll-h">
     <h2 id="roll-h">Same letter, twice.</h2>
-    <ul><li style="--i:0"><b>P</b>eter <b>P</b>arker</li><li style="--i:1"><b>B</b>ruce <b>B</b>anner</li><li style="--i:2"><b>R</b>eed <b>R</b>ichards</li><li style="--i:3"><b>S</b>ue <b>S</b>torm</li><li style="--i:4"><b>M</b>att <b>M</b>urdock</li><li style="--i:5"><b>S</b>tephen <b>S</b>trange</li><li style="--i:6"><b>S</b>cott <b>S</b>ummers</li><li style="--i:7"><b>W</b>arren <b>W</b>orthington</li><li style="--i:8"><b>W</b>ade <b>W</b>ilson</li><li style="--i:9"><b>J</b>essica <b>J</b>ones</li><li style="--i:10"><b>M</b>iles <b>M</b>orales</li><li style="--i:11"><b>M</b>ichael <b>M</b>orbius</li><li style="--i:12"><b>B</b>ucky <b>B</b>arnes</li><li style="--i:13"><b>R</b>obbie <b>R</b>eyes</li><li style="--i:14"><b>B</b>illy <b>B</b>atson</li><li style="--i:15"><b>W</b>ally <b>W</b>est</li><li style="--i:16"><b>G</b>uy <b>G</b>ardner</li><li style="--i:17"><b>D</b>inah <b>D</b>rake</li><li style="--i:18"><b>C</b>assandra <b>C</b>ain</li><li style="--i:19"><b>P</b>epper <b>P</b>otts</li><li style="--i:20"><b>Q</b>uentin <b>Q</b>uire</li><li style="--i:21"><b>S</b>ilver <b>S</b>able</li><li style="--i:22"><b>K</b>ate <b>K</b>ane</li><li style="--i:23"><b>K</b>amala <b>K</b>han</li></ul>
-    <p class="me" style="--i:28">And me, <strong>Komal Kedarnath.</strong></p>
+    <ul><li style="--i:0"><b>P</b>eter <b>P</b>arker</li><li style="--i:1"><b>B</b>ruce <b>B</b>anner</li><li style="--i:2"><b>R</b>eed <b>R</b>ichards</li><li style="--i:3"><b>S</b>ue <b>S</b>torm</li><li style="--i:4"><b>M</b>att <b>M</b>urdock</li><li style="--i:5"><b>S</b>tephen <b>S</b>trange</li><li style="--i:6"><b>S</b>cott <b>S</b>ummers</li><li style="--i:7"><b>W</b>arren <b>W</b>orthington</li><li style="--i:8"><b>W</b>ade <b>W</b>ilson</li><li style="--i:9"><b>J</b>essica <b>J</b>ones</li><li style="--i:10"><b>M</b>iles <b>M</b>orales</li><li style="--i:11"><b>M</b>ichael <b>M</b>orbius</li><li style="--i:12"><b>B</b>ucky <b>B</b>arnes</li><li style="--i:13"><b>R</b>obbie <b>R</b>eyes</li><li style="--i:14"><b>B</b>illy <b>B</b>atson</li><li style="--i:15"><b>W</b>ally <b>W</b>est</li><li style="--i:16"><b>G</b>uy <b>G</b>ardner</li><li style="--i:17"><b>D</b>inah <b>D</b>rake</li><li style="--i:18"><b>C</b>assandra <b>C</b>ain</li><li style="--i:19"><b>P</b>epper <b>P</b>otts</li><li style="--i:20"><b>Q</b>uentin <b>Q</b>uire</li><li style="--i:21"><b>S</b>ilver <b>S</b>able</li><li style="--i:22"><b>P</b>avitr <b>P</b>rabhakar</li><li style="--i:23"><b>P</b>eni <b>P</b>arker</li><li style="--i:24"><b>R</b>ocket <b>R</b>accoon</li><li style="--i:25"><b>O</b>tto <b>O</b>ctavius</li><li style="--i:26"><b>V</b>ictor <b>V</b>on <b>D</b>oom</li><li style="--i:27"><b>C</b>urt <b>C</b>onnors</li><li style="--i:28"><b>S</b>ebastian <b>S</b>haw</li><li style="--i:29"><b>S</b>amuel <b>S</b>terns</li><li style="--i:30"><b>J</b>ohn <b>J</b>ameson</li><li style="--i:31"><b>B</b>etsy <b>B</b>raddock</li><li style="--i:32"><b>H</b>appy <b>H</b>ogan</li><li style="--i:33"><b>R</b>achel <b>R</b>oth</li><li style="--i:34"><b>R</b>onnie <b>R</b>aymond</li><li style="--i:35"><b>Z</b>atanna <b>Z</b>atara</li><li style="--i:36"><b>B</b>uddy <b>B</b>lank</li><li style="--i:37"><b>L</b>ex <b>L</b>uthor</li><li style="--i:38"><b>H</b>ector <b>H</b>ammond</li><li style="--i:39"><b>P</b>reston <b>P</b>ayne</li><li style="--i:40"><b>G</b>ranny <b>G</b>oodness</li><li style="--i:41"><b>L</b>ois <b>L</b>ane</li><li style="--i:42"><b>L</b>ana <b>L</b>ang</li><li style="--i:43"><b>V</b>icki <b>V</b>ale</li><li style="--i:44"><b>A</b>bby <b>A</b>rcane</li><li style="--i:45"><b>K</b>ate <b>K</b>ane</li><li style="--i:46"><b>K</b>amala <b>K</b>han</li></ul>
+    <p class="me" style="--i:51">And me, <strong>Komal Kedarnath.</strong></p>
     <form method="dialog"><button class="shut">Close</button></form>
   </dialog>
 
