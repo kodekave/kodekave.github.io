@@ -38,4 +38,4 @@ books:
 
 Recommendations are added as I finish things rather than on a schedule. If you
 want a specific one — on operations, go-to-market, or cross-border work — the
-[newsletter](/#newsletter) is the fastest way to ask.
+[newsletter](#newsletter) is the fastest way to ask.

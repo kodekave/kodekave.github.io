@@ -45,7 +45,7 @@ note-taking chief-of-staff role the term is often confused with.
 
 ## Key pages
 
-- [Home](${absoluteUrl("/")}): overview, operating record, latest writing.
+- [Home](${absoluteUrl("/")}): the landing page of Kompound HQ, the firm behind this site, with links to the pages below.
 - [Services](${absoluteUrl("/services")}): how founders can work with Komal, and what a founder's office engagement covers.
 - [Work](${absoluteUrl("/work")}): the four ventures, with role, period, country and measurable outcomes for each.
 - [Research](${absoluteUrl("/research")}): every project and piece of research: the published OpenFOAM-on-Android study, the ${workbench.title} project, and related research programmes.

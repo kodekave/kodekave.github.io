@@ -1,29 +1,23 @@
 import Link from "next/link";
+import LocalTime from "@/components/LocalTime";
+import { MEANING, PLATE_SVG } from "@/lib/kmark";
 import { profile } from "@/lib/content";
 import NewsletterForm from "./NewsletterForm";
 
 /**
- * Footer navigation, in three groups so it stays short. Beyond usability this is
- * the crawl path to the guide pages, which are otherwise only reachable from
- * in-body links: they are the long-form written guides, so they stay in the
- * footer as a group of their own.
+ * The pages that are not in the header, so they stay one click from anywhere.
+ * Beyond usability this is the crawl path to the writing and the guide pages,
+ * which are otherwise only reachable from in-body links.
  */
-const pages = [
-  { href: "/bookshelf", label: "Bookshelf" },
-  { href: "/services", label: "Work with me" },
-  { href: "/work", label: "Ventures" },
-  { href: "/research", label: "Research" },
-  { href: "/about", label: "About" },
-  { href: "/blog", label: "Writing" },
-];
-
-const guides = [
-  { href: "/founders-office-guide", label: "Founder's office guide" },
-  { href: "/cross-border-operations", label: "Cross-border ops" },
-  // A separate site on its own subdomain, so it is a plain link: next/link
-  // would try to route it inside this app. Linked at its real address rather
-  // than the old /dry-powder-dispatch/ path, which only redirects there.
-  { href: "https://dispatch.komalkedarnath.wiki/", label: "Dry Powder Dispatch", plain: true },
+const more = [
+  { href: "/blog/", label: "Writing" },
+  { href: "/research/", label: "Research" },
+  { href: "/work/", label: "Ventures" },
+  { href: "/journey/", label: "Journey" },
+  { href: "/bookshelf/", label: "Bookshelf" },
+  { href: "/founders-office-guide/", label: "Founder’s-office guide" },
+  { href: "/cross-border-operations/", label: "Cross-border operations" },
+  { href: "/privacy/", label: "Privacy" },
 ];
 
 const elsewhere = [
@@ -34,108 +28,81 @@ const elsewhere = [
   { href: "/feed.xml", label: "RSS", me: false },
 ];
 
-const linkClass =
-  "link-rule hit hit-x self-start py-[0.55rem] text-[0.9375rem] text-ink-soft hover:text-ink";
-
 /**
- * The newsletter closes every page: one centred line, one field, one yellow
- * button. Under it, the name, the pages, and the places she can be found.
+ * The newsletter closes every page that has one: one centred line, one field,
+ * one button. Under it the Kompound sign-off, the places she can be found, the
+ * rest of the pages, and the colophon. The static pages (Home, Services, About,
+ * Playbook, Dispatch) end with the same sign-off and link rows.
  */
 export default function Footer() {
   return (
-    <footer className="relative border-t border-hair">
-      <div id="newsletter" className="scroll-mt-20">
+    <footer className="k-foot">
+      <div id="newsletter" className="scroll-mt-20 border-b border-hair">
         <div className="mx-auto max-w-2xl px-6 py-20 text-center md:py-24">
-          <p className="label label-dot justify-center text-ink-faint">
-            The newsletter
-          </p>
+          <p className="label label-dot justify-center text-ink-faint">The newsletter</p>
           <h2 className="font-display mt-6 text-[clamp(2.1rem,4.6vw,3.2rem)] leading-[1.05]">
             Get the next issue.
           </h2>
           <p className="mx-auto mt-5 max-w-md text-ink-soft">
-            Notes on founder&rsquo;s-office operations, GTM strategy, and
-            building across borders &mdash; sent when there&rsquo;s something
-            worth saying, not on a schedule.
+            Notes on founder&rsquo;s-office operations, GTM strategy, and building across
+            borders &mdash; sent when there&rsquo;s something worth saying, not on a schedule.
           </p>
           <div className="mx-auto mt-9 max-w-md">
             <NewsletterForm />
           </div>
         </div>
+      </div>
 
-        <div className="border-t border-hair">
-          <div className="mx-auto grid max-w-6xl gap-x-12 gap-y-9 px-6 py-10 md:grid-cols-[minmax(0,1fr)_auto_auto_auto] md:px-10">
-            <div className="flex flex-col gap-3">
-              <Link href="/" className="font-display py-3 text-[1.25rem] leading-none">
-                Komal Kedarnath
-              </Link>
-              <p className="label text-ink-faint">
-                © {new Date().getFullYear()} {profile.name}
-              </p>
-              <Link
-                href="/privacy"
-                className="label link-rule hit hit-x self-start text-ink-faint hover:text-ink"
-              >
-                Privacy
-              </Link>
-            </div>
+      <div className="k-wrap k-signoff">
+        <span
+          className="k-big-mark"
+          role="img"
+          aria-label="Kompound HQ mark, with its three parts numbered"
+          dangerouslySetInnerHTML={{ __html: PLATE_SVG }}
+        />
+        <p>
+          {MEANING.map((line) => (
+            <span key={line}>{line}</span>
+          ))}
+        </p>
+      </div>
 
-            <nav aria-label="Footer">
-              <p className="label text-ink-faint">Pages</p>
-              <div className="mt-2 grid grid-flow-col grid-rows-3 gap-x-10">
-                {pages.map((link) => (
-                  <Link key={link.href} href={link.href} className={linkClass}>
-                    {link.label}
-                  </Link>
-                ))}
-              </div>
-            </nav>
+      <div className="k-wrap">
+        <a href="/dispatch/">Dry Powder Dispatch</a>
+        {elsewhere.map((link) => (
+          <a
+            key={link.label}
+            href={link.href}
+            {...(link.href.startsWith("http")
+              ? {
+                  target: "_blank",
+                  /* rel="me" marks these as profiles of the same person as the
+                     site: the HTML counterpart to schema sameAs. */
+                  rel: link.me ? "me noopener noreferrer" : "noopener noreferrer",
+                }
+              : {})}
+          >
+            {link.label}
+          </a>
+        ))}
+      </div>
 
-            <nav aria-label="Guides">
-              <p className="label text-ink-faint">Guides</p>
-              <div className="mt-2 flex flex-col">
-                {guides.map((link) =>
-                  link.plain ? (
-                    <a key={link.href} href={link.href} className={linkClass}>
-                      {link.label}
-                    </a>
-                  ) : (
-                    <Link key={link.href} href={link.href} className={linkClass}>
-                      {link.label}
-                    </Link>
-                  ),
-                )}
-              </div>
-            </nav>
+      <nav className="k-wrap" aria-label="More pages">
+        {more.map((link) => (
+          <Link key={link.href} href={link.href}>
+            {link.label}
+          </Link>
+        ))}
+      </nav>
 
-            <nav aria-label="Elsewhere">
-              <p className="label text-ink-faint">Elsewhere</p>
-              <div className="mt-2 grid grid-flow-col grid-rows-3 gap-x-10">
-                {elsewhere.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    {...(link.href.startsWith("http")
-                      ? {
-                          target: "_blank",
-                          /*
-                            rel="me" marks these as profiles belonging to the
-                            same person as the site, which is the HTML-level
-                            counterpart to schema sameAs.
-                          */
-                          rel: link.me
-                            ? "me noopener noreferrer"
-                            : "noopener noreferrer",
-                        }
-                      : {})}
-                    className={linkClass}
-                  >
-                    {link.label}
-                  </a>
-                ))}
-              </div>
-            </nav>
-          </div>
-        </div>
+      <div className="k-wrap k-colophon">
+        <p>
+          © {new Date().getFullYear()} {profile.name}
+        </p>
+        <p>Set in Cormorant Garamond and Manrope. Figures drawn by code.</p>
+        <p>
+          India <LocalTime />
+        </p>
       </div>
     </footer>
   );

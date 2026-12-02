@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Newsreader, IBM_Plex_Mono } from "next/font/google";
+import "./fonts.css";
 import "./globals.css";
+import "./kompound.css";
 import { profile } from "@/lib/content";
 import { themeInit } from "@/lib/theme";
 import { GOOGLE_SITE_VERIFICATION, SITE_URL } from "@/lib/site";
@@ -12,40 +13,20 @@ import {
 } from "@/lib/seo";
 
 /**
- * Three faces, three jobs: a light serif for the name, the statements and the
- * titles; a quiet sans for body text and controls; and a monospace for the
- * small labels and dates only.
- *
- * Newsreader carries the first screen (the name and the statement are serif),
- * so its upright cut is preloaded. The italic cut is only used inside blog
- * posts and one line on the research page, so it is a separate face that loads
- * on demand instead of queuing ahead of the portrait.
+ * Two faces, self-hosted: Cormorant Garamond for the name, the statements and
+ * the titles, and Manrope for body text and controls. The files live in
+ * /public/fonts and are declared in fonts.css, the same files the static pages
+ * (Home, Services, About, Playbook, Dispatch) use, so a visitor loads each one
+ * once. Nothing is fetched from a font service, which keeps the privacy page's
+ * "no third-party calls" true. The two files the first screen needs are
+ * preloaded in the head below.
  */
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin"],
-  axes: ["opsz"],
-  style: ["normal"],
-});
 
-const newsreaderItalic = Newsreader({
-  variable: "--font-newsreader-italic",
-  preload: false,
-  subsets: ["latin"],
-  axes: ["opsz"],
-  style: ["italic"],
-});
-
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
-  subsets: ["latin"],
-});
-
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  subsets: ["latin"],
-  weight: ["400"],
-});
+/** The Night paper colour, so a phone's address bar matches the page. The theme
+ *  switch updates it when the visitor chooses Day (see syncThemeColor). */
+export const viewport: Viewport = {
+  themeColor: "#0b100e",
+};
 
 /**
  * Root metadata deliberately sets NO `alternates`, `openGraph` or `twitter`.
@@ -55,11 +36,6 @@ const plexMono = IBM_Plex_Mono({
  * homepage on all seven pages and told Google to de-index the other six.
  * Each page now builds its own complete set via `buildMetadata()`.
  */
-/** The paper colour, so a phone's address bar matches the page. */
-export const viewport: Viewport = {
-  themeColor: "#ffffff",
-};
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -70,6 +46,13 @@ export const metadata: Metadata = {
   authors: [{ name: profile.name, url: `${SITE_URL}/` }],
   creator: profile.name,
   publisher: profile.name,
+  // The Kompound HQ mark, as on the static pages: the SVG for browsers that
+  // take one and the PNG for a phone's home screen. The .ico for the rest comes
+  // from src/app/favicon.ico, which Next adds to the head by itself.
+  icons: {
+    icon: [{ url: "/brand/favicon.svg", type: "image/svg+xml" }],
+    apple: "/brand/apple-touch-icon.png",
+  },
   // Omitted entirely when the token is unset, so no empty meta tag ships.
   // Bing Webmaster Tools proves ownership with a meta tag named msvalidate.01.
   verification: {
@@ -98,10 +81,24 @@ export default function RootLayout({
       lang="en"
       // `data-theme` is set by the script below before the page paints.
       suppressHydrationWarning
-      className={`${dmSans.variable} ${newsreader.variable} ${newsreaderItalic.variable} ${plexMono.variable} h-full antialiased`}
+      className="h-full antialiased"
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+        <link
+          rel="preload"
+          href="/fonts/manrope-latin.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/fonts/cormorant-garamond-latin.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
       </head>
       <body className="min-h-full flex flex-col bg-paper text-ink">
         {/*

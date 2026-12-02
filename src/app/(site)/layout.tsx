@@ -1,5 +1,6 @@
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import OrbitTop from "@/components/OrbitTop";
 import PatternTrail from "@/components/PatternTrail";
 
 export default function SiteLayout({
@@ -21,6 +22,7 @@ export default function SiteLayout({
         {children}
       </main>
       <Footer />
+      <OrbitTop />
     </>
   );
 }

@@ -25,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/research",
     "/lunar-rover",
     "/about",
+    "/dispatch",
     "/blog",
     "/bookshelf",
     "/founders-office-guide",
