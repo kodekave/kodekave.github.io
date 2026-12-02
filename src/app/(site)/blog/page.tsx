@@ -78,7 +78,7 @@ export default function BlogIndexPage() {
             further down
           </a>
           , and new pieces go out through{" "}
-          <Link href="/#newsletter" className="ref">
+          <Link href="#newsletter" className="ref">
             the newsletter
           </Link>{" "}
           or{" "}

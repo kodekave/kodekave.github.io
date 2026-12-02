@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(){var t=new URLSearchParams(location.search).get("theme");if(!t){try{t=localStorage.getItem("k-theme")}catch(e){}}document.documentElement.setAttribute("data-theme",t==="day"?"day":"night")})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>/* Generated from tokens.json by deck/build_deck.py. Do not edit by hand. */
+:root {
+  --bg: #07120a;
+  --bg-alt: #0d1f12;
+  --surface: #0f2415;
+  --text: #eaf6e2;
+  --text-2: #b3d3a0;
+  --text-3: #86ab74;
+  --rule: #1b3a1f;
+  --line: #6bd04a;
+  --accent: #c8ff2e;
+  --on-accent: #0e2a12;
+  --logo-node: #c8ff2e;
+  --figure-1: #a3d98a;
+  --figure-2: #52b842;
+  --figure-3: #d4ff4d;
+}
+:root[data-theme="day"] {
+  --bg: #eaf3e0;
+  --bg-alt: #dcebcb;
+  --surface: #f7fbf0;
+  --text: #0e2a12;
+  --text-2: #2c4d2a;
+  --text-3: #4c6b44;
+  --rule: #c1d9ad;
+  --line: #2f7d1f;
+  --accent: #c8ff2e;
+  --on-accent: #0e2a12;
+  --logo-node: #3a8a12;
+  --figure-1: #0e2a12;
+  --figure-2: #2f7d1f;
+  --figure-3: #9bd10a;
+}
+@media print {
+:root {
+  --bg: #eaf3e0;
+  --bg-alt: #dcebcb;
+  --surface: #f7fbf0;
+  --text: #0e2a12;
+  --text-2: #2c4d2a;
+  --text-3: #4c6b44;
+  --rule: #c1d9ad;
+  --line: #2f7d1f;
+  --accent: #c8ff2e;
+  --on-accent: #0e2a12;
+  --logo-node: #3a8a12;
+  --figure-1: #0e2a12;
+  --figure-2: #2f7d1f;
+  --figure-3: #9bd10a;
+}
+}
+:root {
+  --font-display: "Cormorant Garamond", "Times New Roman", Georgia, serif;
+  --font-text: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 2px;
+  --ease: cubic-bezier(0.2, 0.8, 0.15, 1);
+  --t-hover: 200ms;
+  --t-theme: 500ms;
+  --t-entrance: 800ms;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 52px;
+  --space-8: 80px;
+  --space-9: 120px;
+}
+
+:root{--node-ring:transparent}
+:root[data-theme="day"]{--node-ring:#0e2a12}
+*{box-sizing:border-box}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 1rem/1.7 var(--font-text);letter-spacing:.005em;transition:background-color var(--t-theme) var(--ease),color var(--t-theme) var(--ease)}
+h1,h2,h3,p,figure,ul,ol{margin:0;padding:0}
+ul{list-style:none}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;font-variant-numeric:lining-nums;overflow-wrap:break-word}
+img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--line)}
+:focus-visible{outline:2px solid var(--line);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;z-index:9;background:var(--surface);padding:12px 16px}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:32px}
+.band{border-top:1px solid var(--rule);padding-block:80px}
+.display{font-size:clamp(3.3rem,7.4vw,7.2rem);line-height:.98;letter-spacing:-.018em}
+.heading{font-size:clamp(2.4rem,4.2vw,3.7rem);line-height:1.04;letter-spacing:-.012em}
+.sub{font-weight:600;font-size:1.75rem;line-height:1.15}
+.lead{font-size:1.15rem;line-height:1.7;color:var(--text-2)}
+.small{font-size:.875rem;line-height:1.6;color:var(--text-2)}
+.label{font:700 .75rem/1.5 var(--font-text);letter-spacing:.16em;text-transform:uppercase;color:var(--text-3)}
+.dot::before{content:"";display:inline-block;width:8px;height:8px;margin-right:10px;border-radius:50%;background:var(--accent);outline:1.5px solid var(--node-ring)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border:1px solid var(--on-accent);border-radius:var(--radius);background:var(--accent);color:var(--on-accent);font:700 .75rem/1 var(--font-text);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform var(--t-hover) var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn.quiet{background:transparent;color:var(--text);border-color:var(--line)}
+.btn[hidden]{display:none}
+/* bar */
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;align-items:center;gap:24px;min-height:76px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;min-height:44px;margin-right:auto}
+.logo img{width:176px}
+.logo .d,:root[data-theme="day"] .logo .n{display:none}
+:root[data-theme="day"] .logo .d{display:block}
+nav{display:flex;gap:24px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--text-2)}
+nav a[aria-current]{color:var(--text);border-bottom:2px solid var(--line)}
+@media (max-width:760px){nav{order:5;width:100%;border-top:1px solid var(--rule)}.bar .wrap{gap:10px 12px;padding-top:10px}.bar a.btn{display:none}.logo img{width:150px}}
+@media (max-width:1040px) and (min-width:761px){.bar a.btn{display:none}.bar .wrap{gap:10px 12px}.logo img{width:150px}nav{gap:16px}nav a.label{letter-spacing:.1em}}
+@media (max-width:560px){nav{gap:0 16px;flex-wrap:wrap}nav a.label{letter-spacing:.1em}nav .pre{display:none}}
+/* figures */
+.plate{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);padding:16px}
+.plate svg{display:block;width:100%;height:auto}
+figcaption{margin-top:12px}
+figcaption sup{font-size:.65em;line-height:0}
+figcaption i{font:italic 500 1.125rem/1.45 var(--font-display);font-variant-numeric:lining-nums;color:var(--text-2);margin-left:8px}
+footer{border-top:1px solid var(--rule);padding-block:32px 52px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+.mocknote{margin-left:auto}
+@media (max-width:900px){.grid>*{grid-column:1/-1!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+.pb{position:relative;height:calc(100svh - var(--head,77px));min-height:560px;overflow:hidden}
+.pb canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.pb canvas:active{cursor:grabbing}
+.pb-head{position:relative;padding-top:48px;pointer-events:none}
+.pb-cap{position:absolute;left:0;right:0;bottom:20px;pointer-events:none}
+.soon{margin-top:20px;font:italic 500 clamp(2rem,5vw,3.4rem)/1.2 var(--font-display);color:var(--text-2)}
+.pb.gl .soon{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:root{--brass:#c8ad74}:root[data-theme="day"]{--brass:#725a26}:root:not([data-theme="day"]){--bg:#0b100e;--bg-alt:#101714;--surface:#131b17;--rule:#232e28;--text:#ede8da;--text-2:#bfc0b0;--text-3:#929a89;--line:#93b08c;--accent:#d8ee7e;--on-accent:#151d10;--logo-node:#d8ee7e;--figure-1:#b4c6a8;--figure-2:#668870;--figure-3:#d8ee7e;--brass:#c8ad74;}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;scrollbar-color:var(--rule) var(--bg)}
+::selection{background:var(--accent);color:var(--on-accent)}
+h1,h2,h3,figcaption{text-wrap:balance}
+p{text-wrap:pretty}
+.label,.count,time,output{font-variant-numeric:tabular-nums}
+a{text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,var(--brass) 60%,transparent);transition:text-decoration-color var(--t-hover) var(--ease),text-underline-offset var(--t-hover) var(--ease)}
+a:hover{text-decoration-color:var(--brass);text-underline-offset:6px}
+.btn:active,.chip:active,.arrows button:active,.mini:active{transform:scale(.96)}
+/* header: a ruled edge that reads how far down the page you are */
+.bar{border-bottom:0}
+.gauge{position:relative;height:8px;border-top:1px solid var(--rule);background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 60px) left top/100% 7px no-repeat,repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px 12px) left top/100% 4px no-repeat}
+.gauge i{position:absolute;left:0;top:-1px;width:calc(var(--p,0)*100%);height:1px;background:var(--brass)}
+.gauge b{position:absolute;left:calc(var(--p,0)*100%);top:-1px;width:1px;height:9px;background:var(--brass)}
+nav a{position:relative}
+nav a[aria-current]{border-bottom:0}
+nav a::after{content:"";position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;border:1px solid var(--brass);opacity:0;transform:scale(.4);transition:opacity var(--t-hover) var(--ease),transform var(--t-hover) var(--ease)}
+nav a:hover::after,nav a:focus-visible::after{opacity:1;transform:scale(1)}
+nav a[aria-current]::after{opacity:1;transform:scale(1);background:var(--brass)}
+.half{width:12px;height:12px;margin-right:10px;border:1px solid currentColor;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,transparent 50%);transition:transform var(--t-theme) var(--ease)}
+:root[data-theme="day"] .half{transform:rotate(180deg)}
+/* registration marks where a section begins */
+.band{position:relative}
+.band::before{content:"";position:absolute;top:-6px;left:calc(max(0px,(100% - 1240px)/2) + clamp(16px,4vw,32px));width:11px;height:11px;background:linear-gradient(var(--brass),var(--brass)) center/11px 1px no-repeat,linear-gradient(var(--brass),var(--brass)) center/1px 11px no-repeat}
+/* plates and prints: corner ticks, brass figure numbers, a live reading */
+.plate,.frame{position:relative}
+.frame{display:block}
+.plate::before,.plate::after,.frame::before,.frame::after{content:"";position:absolute;width:12px;height:12px;border:solid var(--brass);pointer-events:none}
+.plate::before,.frame::before{border-width:1px 0 0 1px}
+.plate::after,.frame::after{border-width:0 1px 1px 0}
+.plate::before{top:6px;left:6px}.plate::after{right:6px;bottom:6px}
+.frame::before{top:-7px;left:-7px}.frame::after{right:-7px;bottom:-7px}
+.bw img{outline:1px solid rgba(255,255,255,.1);outline-offset:-1px}
+figcaption .label{color:var(--brass)}
+.readout{position:absolute;left:24px;top:10px;font:600 .75rem/1.5 var(--font-text);font-variant-numeric:tabular-nums;white-space:pre;color:var(--brass)}
+.lead::before{content:"";display:block;width:40px;height:1px;margin-bottom:20px;background:var(--brass)}
+.sheet .lead::before{display:none}
+.qed{display:inline-block;width:8px;height:8px;margin-left:10px;border:1px solid var(--brass)}
+/* the equation, annotated */
+.eq .gloss{display:inline-block;margin-left:20px;vertical-align:middle;font:600 .8125rem/1.5 var(--font-text);color:var(--brass)}
+.eq .gloss::before{content:"";display:inline-block;width:32px;height:1px;margin-right:10px;vertical-align:middle;background:currentColor}
+@media (max-width:1040px){.eq .gloss{display:block;margin:0 0 6px}.eq .gloss::before{width:20px}}
+/* rows and globe */
+.rows li{position:relative}
+.rows li::before{content:"";position:absolute;left:0;top:-1px;width:100%;height:1px;background:var(--brass);transform:scaleX(0);transform-origin:left;transition:transform var(--t-theme) var(--ease)}
+.rows li:hover::before{transform:scaleX(1)}
+.rows li>.label{transition:color var(--t-hover) var(--ease)}
+.rows li:hover>.label{color:var(--brass)}
+.place{transition:opacity var(--t-hover) var(--ease)}
+.place polyline{fill:none;stroke:var(--brass);stroke-width:1}
+.place text{font:italic 500 16px var(--font-display);fill:var(--text);stroke:var(--surface);stroke-width:5px;paint-order:stroke}
+.place .ring{fill:none;stroke:var(--brass);opacity:0;transition:opacity var(--t-hover) var(--ease)}
+.globe.has-focus .place{opacity:.3}
+.globe.has-focus .place.on{opacity:1}
+.globe .place.on .ring{opacity:1}
+@media (max-width:560px){.place text{font-size:21px}}
+.sep{color:var(--brass)}
+/* contact */
+.who{display:flex;align-items:center}
+.who [data-clock]{margin-left:auto;text-transform:none;letter-spacing:0;font:600 .75rem/1.5 var(--font-text);color:var(--text-3)}
+.who [data-clock][hidden]{display:none}
+.msg .dots{display:inline-flex;align-items:center;gap:5px;height:1.7em}
+.dots i{width:5px;height:5px;border-radius:50%;background:var(--text-3);animation:dot 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{40%{opacity:.25;transform:translateY(-3px)}}
+.mini{min-height:32px;margin-left:8px;padding:0 10px;border:1px solid var(--rule);border-radius:var(--radius);background:transparent;color:var(--text-2);font:600 .75rem var(--font-text);cursor:pointer;transition:border-color var(--t-hover) var(--ease),transform var(--t-hover) var(--ease)}
+.mini:hover{border-color:var(--brass)}
+.mini[hidden]{display:none}
+/* playbook */
+.stamp{display:flex;align-items:center;gap:10px;margin-top:20px;font:600 .75rem/1.5 var(--font-text);font-variant-numeric:tabular-nums;color:var(--text-3)}
+.stamp::before{content:"";width:9px;height:9px;border:1px solid var(--brass);transform:rotate(45deg)}
+kbd{border-bottom-width:2px}
+.empty{text-align:center}
+.empty svg{max-width:420px;margin-inline:auto}
+.empty p{font:italic 500 1.25rem/1.5 var(--font-display);color:var(--text-2)}
+.q-pos{align-self:center;margin-left:12px;font:600 .75rem var(--font-text);font-variant-numeric:tabular-nums;color:var(--text-3)}
+/* footer */
+footer .wrap.colophon{justify-content:space-between;align-items:baseline;margin-top:20px;padding-top:16px;border-top:1px solid var(--rule);font:italic 500 1.0625rem/1.5 var(--font-display);color:var(--text-3)}
+
+/* a double rule, as around a printed plate */
+.plate{border:1px solid color-mix(in srgb,var(--brass) 55%,transparent);outline:1px solid color-mix(in srgb,var(--brass) 30%,transparent);outline-offset:-7px;padding:20px}
+.plate::before,.plate::after{display:none}
+.pl-l{fill:none;stroke:var(--brass);stroke-width:1}
+.pl-h{fill:var(--brass)}
+.pl-d{fill:none;stroke:var(--brass);stroke-width:.8;stroke-dasharray:2 4;opacity:.7}
+.pl-s{fill:none;stroke:var(--figure-2);stroke-width:.8;opacity:.75}
+.pl-t{font:italic 500 16px var(--font-display);font-variant-numeric:lining-nums;fill:var(--brass);stroke:var(--surface);stroke-width:4px;paint-order:stroke}
+
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+:root{--mk:#ede8da;--mkn:#d8ee7e}
+:root[data-theme="day"]{--mk:#0e2a12;--mkn:#3a8a12}
+.kmark{display:block;width:100%;height:100%;overflow:visible}
+.signoff{display:flex;align-items:center;gap:clamp(24px,4vw,56px);padding-block:40px 32px}
+.big-mark{flex:0 0 clamp(148px,19vw,232px);aspect-ratio:202/156}
+.mk-l{fill:none;stroke:var(--mk);stroke-width:.8;opacity:.55}
+.mk-p{fill:var(--mk)}
+.mk-c{fill:none;stroke:var(--mk);stroke-width:.9;opacity:.7}
+.kmark text{font:italic 600 14px "Cormorant Garamond",serif;fill:var(--mk)}
+.signoff p{margin:0;font:italic 500 clamp(1.2rem,2.2vw,1.75rem)/1.45 "Cormorant Garamond",serif;letter-spacing:0;text-transform:none}
+.signoff p{counter-reset:mk}
+.signoff p span{display:block;counter-increment:mk;padding-left:1.5em;text-indent:-1.5em}
+.signoff p span::before{content:counter(mk);display:inline-block;width:1.5em;text-indent:0;font-style:normal;opacity:.65;font-variant-numeric:lining-nums}
+.orbit-top{position:fixed;right:16px;bottom:16px;z-index:30;width:56px;height:56px;padding:8px;border:1px solid color-mix(in srgb,var(--mk) 24%,transparent);border-radius:2px;background:color-mix(in srgb,var(--bg,var(--paper)) 88%,transparent);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility .25s}
+.orbit-top.up{opacity:1;visibility:visible;transform:none}
+.orbit-top:hover{border-color:var(--mkn)}
+.orbit-top:active{transform:scale(.96)}
+@media (max-width:560px){footer .wrap.signoff{flex-wrap:wrap;gap:18px}.signoff p{flex:1 1 100%}.orbit-top{width:48px;height:48px;padding:7px;right:12px;bottom:12px}}
+footer .signoff{flex-wrap:nowrap}</style>
+<title>AI Playbook — Komal Kedarnath</title>
+<meta name="description" content="The AI playbook is still unfolding. Coming soon.">
+<link rel="author" href="https://komalkedarnath.wiki/">
+<meta name="author" content="Komal Kedarnath"><meta name="creator" content="Komal Kedarnath"><meta name="publisher" content="Komal Kedarnath">
+<meta name="robots" content="noindex, follow">
+<meta name="googlebot" content="noindex, follow">
+<link rel="canonical" href="https://komalkedarnath.wiki/playbook/">
+<link rel="alternate" type="application/rss+xml" href="https://komalkedarnath.wiki/feed.xml">
+<meta name="google-site-verification" content="gzpm78azL7E4dmq05tdiU-EXhGg8i8D-SeeVgTSwioE">
+<meta name="msvalidate.01" content="BE63E7A48BA043DECAA50540A8EB56F6">
+<meta property="og:title" content="AI Playbook — Komal Kedarnath">
+<meta property="og:description" content="The AI playbook is still unfolding. Coming soon.">
+<meta property="og:url" content="https://komalkedarnath.wiki/playbook/">
+<meta property="og:site_name" content="Komal Kedarnath"><meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://komalkedarnath.wiki/images/og-card.jpg?v=3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Komal Kedarnath — AI Playbook">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Playbook — Komal Kedarnath">
+<meta name="twitter:description" content="The AI playbook is still unfolding. Coming soon.">
+<meta name="twitter:image" content="https://komalkedarnath.wiki/images/og-card.jpg?v=3">
+<link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://komalkedarnath.wiki/#person", "name": "Komal Kedarnath", "alternateName": ["Komal Kedarnath G", "kodekave"], "jobTitle": "Helping Visionaries Build Ideas For The World", "description": "Founder's-office operator and GTM strategist with 6+ years building and scaling four early-stage ventures across India, the Maldives, the United States, and the United Kingdom — covering go-to-market execution, cross-border operations, financial operations, fundraising support, and AI consulting and integration.", "url": "https://komalkedarnath.wiki/", "image": {"@type": "ImageObject", "url": "https://komalkedarnath.wiki/images/hero-2x.jpg", "width": 832, "height": 1248}, "sameAs": ["https://www.linkedin.com/in/komalkedarnath", "https://github.com/kodekave", "https://orcid.org/0000-0003-4980-5945", "https://dispatch.komalkedarnath.wiki/", "https://komalkedarnath.substack.com", "https://www.linkedin.com/newsletters/7531439608006488064/"], "knowsAbout": ["Founder's Office Operations", "Go-to-Market Strategy", "Cross-Border Business Operations", "International Market Entry", "Startup Financial Operations", "Fundraising Support", "Investor Readiness", "Data Rooms", "AI Consulting and Integration", "OKRs", "Program Management", "Startup Scaling"], "homeLocation": {"@type": "Place", "name": "India"}, "worksFor": {"@type": "Organization", "name": "Travel Hands UK", "description": "UK accessibility-technology company improving urban mobility for blind and low-vision commuters."}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Visvesvaraya Technological University", "url": "https://vtu.ac.in/"}, {"@type": "Organization", "name": "FOSSEE, Indian Institute of Technology Bombay", "url": "https://fossee.in/"}], "award": ["Winning team member, CERN Webfest 2021 — CERN openlab, 2021", "Running OpenFOAM on Android — CFD case study — FOSSEE, IIT Bombay, 2021 — 2022", "Asteroid search campaign participant — International Astronomical Search Collaboration, with SSERD, Sep — Oct 2020", "Galactic Problem-Solver recognition — NASA International Space Apps Challenge, Oct 2020"], "affiliation": [{"@type": "Organization", "name": "CERN openlab", "url": "https://webfest-online.web.cern.ch/"}, {"@type": "Organization", "name": "FOSSEE, IIT Bombay", "url": "https://cfd.fossee.in/case-study-project"}, {"@type": "Organization", "name": "International Astronomical Search Collaboration, with SSERD", "url": "https://iasc.cosmosearch.org/"}, {"@type": "Organization", "name": "NASA International Space Apps Challenge", "url": "https://www.spaceappschallenge.org/"}], "hasOccupation": {"@type": "Occupation", "name": "Helping Visionaries Build Ideas For The World", "occupationLocation": [{"@type": "Country", "name": "India"}, {"@type": "Country", "name": "Maldives"}, {"@type": "Country", "name": "United States"}, {"@type": "Country", "name": "United Kingdom"}], "skills": ["Founder's Office Operations", "Go-to-Market Strategy", "Cross-Border Business Operations", "International Market Entry", "Startup Financial Operations", "Fundraising Support", "Investor Readiness", "Data Rooms", "AI Consulting and Integration", "OKRs", "Program Management", "Startup Scaling"]}}, {"@type": "WebSite", "@id": "https://komalkedarnath.wiki/#website", "url": "https://komalkedarnath.wiki/", "name": "Komal Kedarnath", "description": "Founder's-office operator and GTM strategist with 6+ years building and scaling four early-stage ventures across India, the Maldives, the United States, and the United Kingdom — covering go-to-market execution, cross-border operations, financial operations, fundraising support, and AI consulting and integration.", "inLanguage": "en", "publisher": {"@id": "https://komalkedarnath.wiki/#person"}, "author": {"@id": "https://komalkedarnath.wiki/#person"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://komalkedarnath.wiki/"}, {"@type": "ListItem", "position": 2, "name": "Playbook", "item": "https://komalkedarnath.wiki/playbook/"}]}]}</script>
+<link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* Self-hosted Kompound HQ faces (latin and latin-ext only). Cormorant Garamond and Manrope are variable fonts. SIL Open Font License. */
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:300 700;font-display:swap;src:url(/fonts/cormorant-garamond-italic-latin-ext.woff2) format("woff2");unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:300 700;font-display:swap;src:url(/fonts/cormorant-garamond-italic-latin.woff2) format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/cormorant-garamond-latin-ext.woff2) format("woff2");unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/cormorant-garamond-latin.woff2) format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-latin-ext.woff2) format("woff2");unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-latin.woff2) format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Courier Prime";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/courier-prime-latin-ext.woff2) format("woff2");unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Courier Prime";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/courier-prime-latin.woff2) format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+footer .more{gap:0 32px}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap">
+<a class="logo" href="/"><img class="n" src="/brand/kompound-logo-night.svg" alt="Kompound HQ"><img class="d" src="/brand/kompound-logo-day.svg" alt="Kompound HQ"></a>
+<nav aria-label="Main"><a class="label" href="/services/">Services</a><a class="label" href="/about/">About</a><a class="label" href="/playbook/" aria-current="page">Playbook</a><a class="label" href="/dispatch/" aria-label="Dry Powder Dispatch"><span class="pre">Dry Powder&nbsp;</span>Dispatch</a></nav>
+<button class="btn quiet" id="theme" type="button" hidden><span class="half" aria-hidden="true"></span><span class="t">Day</span></button>
+<a class="btn" href="/about/#hello">Say hello</a>
+</div><div class="gauge" aria-hidden="true"><i></i><b></b></div></header>
+<main id="main">
+
+<section class="pb" aria-labelledby="pb-h">
+<canvas aria-hidden="true"></canvas>
+<div class="wrap pb-head"><h1 class="display" id="pb-h">AI Playbook</h1><p class="soon">Coming soon.</p></div>
+<p class="wrap pb-cap"><span class="label">Fig. 1</span> <i>A slice of a six-dimensional Calabi–Yau shape. The playbook is still unfolding.</i></p>
+</section>
+
+</main>
+<footer><div class="wrap signoff"><span class="big-mark" role="img" aria-label="Kompound HQ mark, with its three parts numbered"><svg class="kmark" viewBox="-52 -32 202 156" aria-hidden="true" focusable="false"><g><path d="M110.41 41.51A61 61 0 1 1 96.73 10.79" fill="none" stroke="var(--mk)" stroke-width="8.08" stroke-linecap="round"/><circle cx="105.73" cy="25.19" r="12.92" fill="var(--mkn)"/></g><g fill="none" stroke="var(--mk)" stroke-width="13.03" stroke-linecap="round" stroke-linejoin="round"><path d="M30 12V88"/><path d="M30 52A40 40 0 0 0 70 12"/><path d="M30 52L66 88"/></g><path class="mk-l" d="M30 76L-36 108"/><circle class="mk-p" cx="30" cy="76" r="1.8"/><circle class="mk-c" cx="-36" cy="108" r="11"/><text x="-36" y="113" text-anchor="middle">1</text><path class="mk-l" d="M-5.3 24.2L-36 -14"/><circle class="mk-p" cx="-5.3" cy="24.2" r="1.8"/><circle class="mk-c" cx="-36" cy="-14" r="11"/><text x="-36" y="-9" text-anchor="middle">2</text><path class="mk-l" d="M111 17L134 -16"/><circle class="mk-p" cx="111" cy="17" r="1.8"/><circle class="mk-c" cx="134" cy="-16" r="11"/><text x="134" y="-11" text-anchor="middle">3</text></svg></span><p><span>The K is the founder.</span><span>The orbit is the system that compounds around them.</span><span>The node is the one thing in motion.</span></p></div><div class="wrap">
+<a href="/dispatch/">Dry Powder Dispatch</a><a href="https://www.linkedin.com/in/komalkedarnath" rel="me noopener">LinkedIn</a><a href="https://github.com/kodekave" rel="me noopener">GitHub</a><a href="https://orcid.org/0000-0003-4980-5945" rel="me noopener">ORCID</a><a href="mailto:kmailstation@gmail.com">Email</a><a href="/feed.xml">RSS</a>
+</div><nav class="wrap more" aria-label="More pages"><a href="/blog/">Writing</a><a href="/research/">Research</a><a href="/work/">Ventures</a><a href="/journey/">Journey</a><a href="/bookshelf/">Bookshelf</a><a href="/founders-office-guide/">Founder’s-office guide</a><a href="/cross-border-operations/">Cross-border operations</a><a href="/privacy/">Privacy</a></nav><div class="wrap colophon"><p>© 2026 Komal Kedarnath</p><p>Set in Cormorant Garamond and Manrope. Figures drawn by code.</p><p data-clock hidden>India <time></time></p></div></footer>
+<button class="orbit-top" type="button" aria-label="Back to top" hidden><svg class="kmark" viewBox="-20 -20 140 140" aria-hidden="true" focusable="false"><g class="orb"><path d="M110.41 41.51A61 61 0 1 1 96.73 10.79" fill="none" stroke="var(--mk)" stroke-width="8.08" stroke-linecap="round"/><circle cx="105.73" cy="25.19" r="12.92" fill="var(--mkn)"/></g><g fill="none" stroke="var(--mk)" stroke-width="13.03" stroke-linecap="round" stroke-linejoin="round"><path d="M30 12V88"/><path d="M30 52A40 40 0 0 0 70 12"/><path d="M30 52L66 88"/></g></svg></button>
+<script>
+(function(){var r=document.documentElement,b=document.getElementById('theme');
+function set(t){if(t==='day'){r.dataset.theme='day'}else{delete r.dataset.theme}
+var w=t==='day'?'Night':'Day';b.querySelector('.t').textContent=w;b.setAttribute('aria-label','Switch to '+w+' mode');
+try{localStorage.setItem('k-theme',t)}catch(e){}}
+var q=new URLSearchParams(location.search).get('theme'),s;try{s=localStorage.getItem('k-theme')}catch(e){}
+set(q||s||'night');b.hidden=false;
+b.addEventListener('click',function(){set(r.dataset.theme==='day'?'night':'day')})})();
+
+(function(){
+var box=document.querySelector('.pb');if(!box)return;
+var bar=document.querySelector('.bar');function head(){box.style.setProperty('--head',bar.offsetHeight+'px')}head();addEventListener('resize',head);
+var cv=box.querySelector('canvas'),gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:true});
+if(!gl)return;
+var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,root=document.documentElement,TAU=Math.PI*2;
+
+function program(vs,fs){var p=gl.createProgram();[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]].forEach(function(s){
+var o=gl.createShader(s[0]);gl.shaderSource(o,s[1]);gl.compileShader(o);gl.attachShader(p,o)});
+gl.linkProgram(p);return gl.getProgramParameter(p,gl.LINK_STATUS)?p:null}
+var PROJECT='uniform float uView,uAsp,uBob;uniform vec2 uOff;vec4 project(vec3 p){p.y+=uBob;float k=6.0/(6.0-p.z);return vec4(p.x*k/(uView*uAsp)+uOff.x,p.y*k/uView+uOff.y,0.0,1.0);}';
+var shape=program('attribute vec3 aP;attribute float aW;attribute vec2 aT;uniform float uA,uYaw,uTilt,uPx,uAlpha;uniform vec3 uC0,uC1,uC2;varying vec4 vC;'+PROJECT+
+'void main(){vec3 p=vec3(aP.x,aP.y,cos(uA)*aP.z+sin(uA)*aW);float c=cos(uYaw),s=sin(uYaw);p=vec3(p.x*c+p.z*s,p.y,-p.x*s+p.z*c);'+
+'c=cos(uTilt);s=sin(uTilt);p=vec3(p.x,p.y*c-p.z*s,p.y*s+p.z*c);gl_Position=project(p);gl_PointSize=uPx*aT.y*6.0/(6.0-p.z);'+
+'vec3 col=aT.x<0.5?mix(uC0,uC1,aT.x*2.0):mix(uC1,uC2,aT.x*2.0-1.0);vC=vec4(col,uAlpha*clamp(0.62+0.34*p.z,0.18,1.0));}',
+'precision mediump float;varying vec4 vC;uniform float uDot;void main(){float a=vC.a;if(uDot>0.5){float r=length(gl_PointCoord-0.5);if(r>0.5)discard;a*=1.0-smoothstep(0.25,0.5,r);}gl_FragColor=vec4(vC.rgb*a,a);}');
+var ring=program('attribute float aA,aY;uniform float uSpin,uLean;varying vec2 vUv;varying float vZ;'+PROJECT+
+'void main(){float th=aA+uSpin;vec3 p=vec3(1.78*cos(th),aY,1.78*sin(th));float c=cos(uLean),s=sin(uLean);p=vec3(p.x,p.y*c-p.z*s,p.y*s+p.z*c);'+
+'vZ=p.z;p.y-=0.34;vUv=vec2(2.0*(1.0-aA/6.2831853),aY>0.0?0.0:1.0);gl_Position=project(p);}',
+'precision mediump float;varying vec2 vUv;varying float vZ;uniform sampler2D uTex;uniform float uFront;void main(){if((vZ>=0.0)!=(uFront>0.5))discard;vec4 t=texture2D(uTex,vUv);gl_FragColor=uFront>0.5?t:t*0.3;}');
+if(!shape||!ring)return;
+box.classList.add('gl');
+
+/* the shape: z1 = e^(2 pi i k1/5) cosh(u)^(2/5), z2 = e^(2 pi i k2/5) sinh(u)^(2/5), u = x + iy */
+function root5(re,im){var r=Math.pow(Math.hypot(re,im),0.4),t=0.4*Math.atan2(im,re);return[r*Math.cos(t),r*Math.sin(t)]}
+function turn(z,a){return[z[0]*Math.cos(a)-z[1]*Math.sin(a),z[0]*Math.sin(a)+z[1]*Math.cos(a)]}
+function point(k1,k2,x,y){var a=turn(root5(Math.cosh(x)*Math.cos(y),Math.sinh(x)*Math.sin(y)),TAU*k1/5),
+b=turn(root5(Math.sinh(x)*Math.cos(y),Math.cosh(x)*Math.sin(y)),TAU*k2/5),s=1.04;return[a[0]*s,b[0]*s,a[1]*s,b[1]*s]}
+var wire=[],dots=[],per=innerWidth<760?700:1900,k1,k2,i,j;
+function put(list,p,tone,size){list.push(p[0],p[1],p[2],p[3],tone,size)}
+for(k1=0;k1<5;k1++)for(k2=0;k2<5;k2++){var tone=((k1*2+k2)%5)/4;
+for(i=0;i<=10;i++){var x=-1+i/5;for(j=0;j<22;j++){put(wire,point(k1,k2,x,Math.PI/2*j/22),tone,1);put(wire,point(k1,k2,x,Math.PI/2*(j+1)/22),tone,1)}}
+for(i=0;i<=8;i++){var y=Math.PI/16*i;for(j=0;j<28;j++){put(wire,point(k1,k2,-1+j/14,y),tone,1);put(wire,point(k1,k2,-1+(j+1)/14,y),tone,1)}}
+for(i=0;i<per;i++){var edge=Math.random()<0.18;put(dots,point(k1,k2,edge?(Math.random()<0.5?-1:1):Math.random()*2-1,Math.random()*Math.PI/2),tone,edge?2.1:0.7+Math.random()*1.1)}}
+function buffer(data){var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);return b}
+var wireB=buffer(wire),dotsB=buffer(dots),nWire=wire.length/6,nDots=dots.length/6;
+var strip=[],SEG=160,HALF=0.175;/* the type is laid twice round, so its letters keep their shape */for(i=0;i<=SEG;i++){var a=TAU*i/SEG;strip.push(a,HALF,a,-HALF)}
+var ringB=buffer(strip);
+
+/* the ring of type, set on a canvas and wrapped round */
+var big=gl.getParameter(gl.MAX_TEXTURE_SIZE)>=4096,tw=big?4096:2048,th=big?256:128,paint=document.createElement('canvas'),tex=gl.createTexture(),frontAt=0.25;
+paint.width=tw;paint.height=th;
+var colours={};
+function css(n){return getComputedStyle(root).getPropertyValue(n).trim()}
+function rgb(h){h=h.replace('#','');if(h.length===3)h=h.replace(/./g,'$&$&');return[0,2,4].map(function(i){return parseInt(h.slice(i,i+2),16)/255})}
+function letter(){
+var c=paint.getContext('2d'),words=['Coming soon','Still unfolding'];
+c.clearRect(0,0,tw,th);c.globalAlpha=0.84;c.fillStyle=css('--bg');c.fillRect(0,th*0.06,tw,th*0.88);c.globalAlpha=1;
+c.fillStyle=css('--text-2');c.fillRect(0,th*0.06,tw,Math.max(2,th/90));c.fillRect(0,th*0.94-Math.max(2,th/90),tw,Math.max(2,th/90));
+var px=th*0.68,font=function(){c.font='italic 500 '+px+'px "Cormorant Garamond", Georgia, serif'};font();
+var total=words.reduce(function(s,w){return s+c.measureText(w).width},0),gap=(tw-total)/words.length;
+while(gap<th*0.5&&px>20){px-=4;font();total=words.reduce(function(s,w){return s+c.measureText(w).width},0);gap=(tw-total)/words.length}
+var at=gap/2;c.textBaseline='middle';
+words.forEach(function(w,n){var width=c.measureText(w).width;if(n===0)frontAt=(at+width/2)/tw;
+c.fillStyle=css('--text');c.fillText(w,at,th*0.5);at+=width;
+c.fillStyle=css(root.getAttribute('data-theme')==='day'?'--text':'--accent');c.beginPath();c.arc((at+gap/2)%tw,th*0.52,th*0.055,0,TAU);c.fill();at+=gap});
+gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,paint);gl.generateMipmap(gl.TEXTURE_2D);
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)}
+function recolour(){var day=root.getAttribute('data-theme')==='day';colours.day=day;
+colours.a=rgb(css(day?'--text':'--text-2'));colours.b=rgb(css(day?'--line':'--brass'));colours.c=rgb(css(day?'--brass':'--accent'));letter();draw()}
+
+var U={};function u(p,n){var k=(p===shape?'s':'r')+n;return U[k]||(U[k]=gl.getUniformLocation(p,n))}
+function attrib(p,n,size,stride,offset){var l=gl.getAttribLocation(p,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,size,gl.FLOAT,false,stride,offset);return l}
+var t=0,last=0,raf=0,seen=true,drag=null,yawExtra=0,leanX=0,leanY=0,easeX=0,easeY=0,view=2,asp=1,off=[0,0],dpr=1;
+function size(){dpr=Math.min(devicePixelRatio||1,2);var w=Math.round(cv.clientWidth*dpr),h=Math.round(cv.clientHeight*dpr);
+if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}gl.viewport(0,0,w,h);asp=w/h||1;
+view=Math.max(2.05,1.95/asp);off=cv.clientWidth>900?[0.16,-0.04]:[0,-0.06]}
+function common(p){gl.useProgram(p);gl.uniform1f(u(p,'uView'),view);gl.uniform1f(u(p,'uAsp'),asp);gl.uniform1f(u(p,'uBob'),calm?0:0.05*Math.sin(t*0.7));gl.uniform2f(u(p,'uOff'),off[0],off[1])}
+function reset(){for(var i=0;i<8;i++)gl.disableVertexAttribArray(i)}
+function drawRing(front){common(ring);reset();gl.bindBuffer(gl.ARRAY_BUFFER,ringB);attrib(ring,'aA',1,8,0);attrib(ring,'aY',1,8,4);
+gl.uniform1f(u(ring,'uSpin'),Math.PI/2+Math.PI*frontAt+t*0.2);gl.uniform1f(u(ring,'uLean'),0.24-easeY*0.12);gl.uniform1f(u(ring,'uFront'),front);
+gl.bindTexture(gl.TEXTURE_2D,tex);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.drawArrays(gl.TRIANGLE_STRIP,0,(SEG+1)*2)}
+function drawPart(buf,count,mode,alpha,dot){gl.bindBuffer(gl.ARRAY_BUFFER,buf);attrib(shape,'aP',3,24,0);attrib(shape,'aW',1,24,12);attrib(shape,'aT',2,24,16);
+gl.uniform1f(u(shape,'uAlpha'),alpha);gl.uniform1f(u(shape,'uDot'),dot);gl.drawArrays(mode,0,count)}
+function draw(){size();gl.enable(gl.BLEND);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+drawRing(0);
+common(shape);reset();
+gl.uniform1f(u(shape,'uA'),0.9+(calm?0:0.75*Math.sin(t*0.16)));gl.uniform1f(u(shape,'uYaw'),0.6+t*0.12+yawExtra+easeX*0.7);
+gl.uniform1f(u(shape,'uTilt'),0.42+easeY*0.5);gl.uniform1f(u(shape,'uPx'),dpr*Math.max(0.8,Math.min(1.3,cv.clientHeight/700)));
+gl.uniform3fv(u(shape,'uC0'),colours.a);gl.uniform3fv(u(shape,'uC1'),colours.b);gl.uniform3fv(u(shape,'uC2'),colours.c);
+gl.blendFunc(gl.ONE,colours.day?gl.ONE_MINUS_SRC_ALPHA:gl.ONE);
+drawPart(wireB,nWire,gl.LINES,colours.day?0.36:0.34,0);drawPart(dotsB,nDots,gl.POINTS,colours.day?0.6:0.5,1);
+drawRing(1)}
+function frame(now){raf=0;var dt=last?Math.min(0.1,(now-last)/1000):0.016;last=now;t+=dt;
+var k=1-Math.exp(-dt/0.3);easeX+=(leanX-easeX)*k;easeY+=(leanY-easeY)*k;draw();kick()}
+function kick(){if(!raf&&!calm&&seen&&!document.hidden){raf=requestAnimationFrame(frame)}}
+function stop(){if(raf){cancelAnimationFrame(raf);raf=0}last=0}
+
+cv.addEventListener('pointerdown',function(e){drag=e.clientX;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',function(e){if(drag!==null){yawExtra+=(e.clientX-drag)*0.008;drag=e.clientX;if(calm)draw()}
+else if(e.pointerType==='mouse'&&!calm){var r=cv.getBoundingClientRect();leanX=(e.clientX-r.left)/r.width-0.5;leanY=(e.clientY-r.top)/r.height-0.5}});
+['pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(){drag=null})});
+document.addEventListener('visibilitychange',function(){document.hidden?stop():kick()});
+if(window.IntersectionObserver){new IntersectionObserver(function(es){seen=es[0].isIntersecting;seen?kick():stop()}).observe(box)}
+addEventListener('resize',draw);
+new MutationObserver(recolour).observe(root,{attributes:true,attributeFilter:['data-theme']});
+recolour();kick();
+if(document.fonts){document.fonts.load('italic 500 80px "Cormorant Garamond"').then(function(){letter();draw()},function(){})}
+})();
+</script>
+<script>
+(function(){
+var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+var gauge=document.querySelector('.gauge');
+function read(){var m=document.documentElement.scrollHeight-innerHeight;gauge.style.setProperty('--p',m>0?Math.min(1,scrollY/m):0)}
+addEventListener('scroll',read,{passive:true});addEventListener('resize',read);read();
+
+try{var fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'});
+var now=function(){document.querySelectorAll('[data-clock]').forEach(function(c){c.querySelector('time').textContent=fmt.format(new Date());c.hidden=false})};
+now();setInterval(now,15000)}catch(e){}
+
+if(!calm&&window.IntersectionObserver){document.querySelectorAll('svg[data-orbit]').forEach(function(svg){
+var node=svg.querySelector('.node'),pts=svg.dataset.orbit.trim().split(' ').map(function(p){return p.split(',').map(Number)}),
+n=pts.length,speed=n/(svg.dataset.dur*1000),kind=svg.dataset.kind,out=svg.parentNode.querySelector('.readout'),
+h=svg.viewBox.baseVal.height,cx=+node.getAttribute('cx'),cy=+node.getAttribute('cy'),f=0,best=1e9,dir=1,last=0,seen=false,running=false;
+pts.forEach(function(p,i){var d=Math.hypot(p[0]-cx,p[1]-cy);if(d<best){best=d;f=i}});
+function step(t){if(!seen){running=false;return}
+if(last){f+=dir*Math.min(100,t-last)*speed}last=t;
+if(kind==='lorenz'){if(f>n-1){f=n-1;dir=-1}if(f<0){f=0;dir=1}}else{var loop=kind==='growth'?n+30:n;if(f>=loop)f-=loop}
+var g=Math.min(f,n-1),i=Math.floor(g),j=Math.min(n-1,i+1),k=g-i,x=pts[i][0]+(pts[j][0]-pts[i][0])*k,y=pts[i][1]+(pts[j][1]-pts[i][1])*k;
+node.setAttribute('cx',x.toFixed(1));node.setAttribute('cy',y.toFixed(1));
+if(out&&kind==='growth'){var s=g/(n-1);out.textContent='t = '+s.toFixed(2)+'   y = '+Math.exp(3.2*s).toFixed(1)}
+if(out&&kind==='lorenz'){out.textContent='z = '+((h-14-y)*48/(h-28)+2).toFixed(1)}
+requestAnimationFrame(step)}
+new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(seen&&!running){running=true;last=0;requestAnimationFrame(step)}}).observe(svg)})}
+
+var globe=document.querySelector('.globe');
+if(globe){document.querySelectorAll('[data-places]').forEach(function(li){var set=li.dataset.places.split(' ');
+function on(v){globe.classList.toggle('has-focus',v);globe.querySelectorAll('.place').forEach(function(p){p.classList.toggle('on',v&&set.indexOf(p.dataset.place)>-1)})}
+li.addEventListener('pointerenter',function(){on(true)});li.addEventListener('pointerleave',function(){on(false)})})}
+
+var hi=document.getElementById('hi');
+if(hi&&!calm&&window.IntersectionObserver){var words=hi.textContent,io=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;io.disconnect();
+hi.innerHTML='<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>';setTimeout(function(){hi.textContent=words},1200)},{threshold:1});io.observe(hi)}
+
+var mail=document.getElementById('mail');
+if(mail&&navigator.clipboard){mail.hidden=false;mail.addEventListener('click',function(){navigator.clipboard.writeText(mail.dataset.mail).then(function(){
+mail.textContent='Copied';setTimeout(function(){mail.textContent='Copy'},1600)})})}
+})();
+</script>
+<script>
+(function(){
+var root=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,
+orbs=[].slice.call(document.querySelectorAll('.orbit-top .orb')),btn=document.querySelector('.orbit-top'),away={};
+function turn(){var m=root.scrollHeight-innerHeight,p=m>0?Math.min(1,Math.max(0,scrollY/m)):1;
+if(!calm){orbs.forEach(function(g){g.setAttribute('transform','rotate('+((p-1)*360).toFixed(1)+' 50 50)')})}
+var hide=Object.keys(away).some(function(k){return away[k]});
+if(btn){btn.classList.toggle('up',scrollY>innerHeight*.8&&!hide)}}
+addEventListener('scroll',turn,{passive:true});addEventListener('resize',turn);
+if(btn){btn.hidden=false;btn.addEventListener('click',function(){scrollTo({top:0,behavior:calm?'auto':'smooth'})});
+if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){es.forEach(function(e){away[e.target.dataset.hide]=e.isIntersecting});turn()},{rootMargin:'0px 0px -20% 0px'});
+[].slice.call(document.querySelectorAll('.signoff,#hello,#contact,.faq,.tour,#stage-globe')).forEach(function(el,i){el.dataset.hide=i;io.observe(el)})}}
+var meta=document.createElement('meta');meta.name='theme-color';document.head.appendChild(meta);
+function tint(){var s=getComputedStyle(document.body);meta.content=s.getPropertyValue('--bg').trim()||s.getPropertyValue('--paper').trim()}
+new MutationObserver(tint).observe(root,{attributes:true,attributeFilter:['data-theme']});tint();
+turn();
+})();
+</script>
+</body>
+</html>

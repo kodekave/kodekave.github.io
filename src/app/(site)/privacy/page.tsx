@@ -11,13 +11,13 @@ export const metadata = buildMetadata({
   path: "/privacy",
   title: "Privacy Policy: What This Site Collects",
   description:
-    "What komalkedarnath.wiki collects: no analytics, no cookies, one saved light or dark choice, and a newsletter that hands off to Substack.",
+    "What komalkedarnath.wiki collects: no analytics, no cookies, one saved Night or Day choice, and a newsletter that hands off to Substack.",
 });
 
 /**
  * The privacy policy. Short because the site does very little: it has no
  * analytics, no cookies of its own and no third-party scripts, and the only
- * thing it stores is the visitor's light or dark choice, in their own browser.
+ * thing it stores is the visitor's Night or Day choice, in their own browser.
  * The one other company's server a page here calls is Google Fonts, from the
  * Open CapIQ Workbench, which is its own repository served from this domain
  * (so it is covered in its own section below). If that changes, or anything
@@ -88,15 +88,15 @@ export default function PrivacyPage() {
 
             <h2>What stays on your device</h2>
             <p>
-              The switch in the top bar sets the light or dark page. Your choice
-              is saved in your browser, under the name <code>theme</code>, so the
-              site opens the way you left it. It never leaves your device, and
-              clearing your browser&rsquo;s site data removes it. Until you
-              choose, the site follows your device&rsquo;s light or dark setting.
+              The switch in the top bar sets the Night or Day page. Your choice
+              is saved in your browser, under the name <code>k-theme</code>, so
+              the site opens the way you left it. It never leaves your device,
+              and clearing your browser&rsquo;s site data removes it. Until you
+              choose, the site opens in Night.
             </p>
             <p>
-              The time on the home page is the time in India, worked out in your
-              browser. The site doesn&rsquo;t look up where you are.
+              Where a page shows the time in India (in the footer), it is worked
+              out in your browser. The site doesn&rsquo;t look up where you are.
             </p>
 
             <h2>The Open CapIQ Workbench</h2>
@@ -163,7 +163,7 @@ export default function PrivacyPage() {
             <p>
               If this changes, I will update this page and the date.
             </p>
-            <p>Last updated: 23 November 2026.</p>
+            <p>Last updated: 3 December 2026.</p>
           </div>
         </div>
       </section>

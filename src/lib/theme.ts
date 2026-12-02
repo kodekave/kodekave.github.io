@@ -1,32 +1,37 @@
 /**
- * The colour theme: light (the paper) or dark. It is one attribute on <html>,
- * `data-theme`, and the palette in globals.css does the rest; nothing here
- * knows a colour except where a canvas or the cloud has to be told one.
+ * The colour theme: Night or Day. It is one attribute on <html>, `data-theme`,
+ * and the palette in globals.css does the rest; nothing here knows a colour
+ * except where a canvas or the cloud has to be told one.
  *
- * Which theme a visitor sees: the one they last chose with the toggle in the
- * nav, kept in this browser; until they choose, the one their device is set to.
- * `themeInit` runs in the page's head, before anything paints, so a dark page
- * never flashes light first. The admin editor is left light on purpose.
+ * The static pages (Home, Services, About, Playbook, Dispatch, in /public) use
+ * the same attribute, the same storage key and the same rule, so the choice
+ * carries across all of them.
+ *
+ * Which theme a visitor sees: `?theme=day` or `?theme=night` in the address, else
+ * the one they last chose with the switch in the header, kept in this browser,
+ * else Night. `themeInit` runs in the page's head, before anything paints, so
+ * the other theme never flashes first. The admin editor is left in Day.
  */
 
-export type Theme = "light" | "dark";
+export type Theme = "night" | "day";
 
-export const THEME_KEY = "theme";
+export const THEME_KEY = "k-theme";
 
 /** Inline in <head>, ahead of first paint. Plain ES5 on purpose. */
 export const themeInit = `(function(){try{
 var d=document.documentElement,t=null;
-try{t=localStorage.getItem("${THEME_KEY}")}catch(e){}
-if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
-if(location.pathname.indexOf("/admin")===0)t="light";
+try{t=new URLSearchParams(location.search).get("theme")}catch(e){}
+if(t!=="day"&&t!=="night"){try{t=localStorage.getItem("${THEME_KEY}")}catch(e){}}
+if(t!=="day"&&t!=="night")t="night";
+if(location.pathname.indexOf("/admin")===0)t="day";
 d.setAttribute("data-theme",t);
 }catch(e){}})();`;
 
 const EVENT = "themechange";
 
 export function currentTheme(): Theme {
-  if (typeof document === "undefined") return "light";
-  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+  if (typeof document === "undefined") return "night";
+  return document.documentElement.dataset.theme === "day" ? "day" : "night";
 }
 
 /** The page colour, so a phone's address bar follows the theme. */

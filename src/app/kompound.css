@@ -1,0 +1,395 @@
+/*
+ * Kompound HQ chrome: the header, the footer sign-off and the corner button.
+ *
+ * The same design as the five static pages in /public (Home, Services, About,
+ * Playbook, Dispatch), rewritten for this app's tokens in globals.css. Every
+ * class is prefixed k- so nothing here touches the Tailwind pages around it.
+ * Night is the default; Day is `:root[data-theme="day"]`.
+ */
+
+@view-transition {
+  navigation: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+:root {
+  --k-brass: #c8ad74;
+  --k-ease: cubic-bezier(0.2, 0.8, 0.15, 1);
+  /* The mark: its line and its one lit node. */
+  --mk: #ede8da;
+  --mkn: #d8ee7e;
+}
+:root[data-theme="day"] {
+  --k-brass: #725a26;
+  --mk: #0e2a12;
+  --mkn: #3a8a12;
+}
+
+.k-wrap {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 32px);
+}
+
+/* ---------------------------------------------------------------- header */
+
+.k-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--color-paper);
+}
+.k-bar-in {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 76px;
+  flex-wrap: wrap;
+}
+.k-logo {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin-right: auto;
+}
+.k-logo img {
+  width: 176px;
+  height: auto;
+}
+.k-logo .k-d,
+:root[data-theme="day"] .k-logo .k-n {
+  display: none;
+}
+:root[data-theme="day"] .k-logo .k-d {
+  display: block;
+}
+
+.k-nav {
+  display: flex;
+  gap: 24px;
+}
+.k-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  color: var(--color-ink-soft);
+  font: 700 0.75rem/1.5 var(--font-sans-stack);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.k-nav a:hover {
+  color: var(--color-ink);
+}
+.k-nav a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 5px;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  border: 1px solid var(--k-brass);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 200ms var(--k-ease), transform 200ms var(--k-ease);
+}
+.k-nav a:hover::after,
+.k-nav a:focus-visible::after {
+  opacity: 1;
+  transform: scale(1);
+}
+.k-nav a[aria-current] {
+  color: var(--color-ink);
+}
+.k-nav a[aria-current]::after {
+  opacity: 1;
+  transform: scale(1);
+  background: var(--k-brass);
+}
+
+.k-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 1px solid var(--color-on-brass);
+  border-radius: 2px;
+  background: var(--color-brass);
+  color: var(--color-on-brass);
+  font: 700 0.75rem/1 var(--font-sans-stack);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 200ms var(--k-ease);
+}
+.k-btn:hover {
+  transform: translateY(-2px);
+}
+.k-btn:active {
+  transform: scale(0.96);
+}
+.k-btn.k-quiet {
+  background: transparent;
+  color: var(--color-ink);
+  border-color: var(--color-brass-deep);
+}
+
+/* The switch: a disc that turns, and the name of the theme it leads to. */
+.k-half {
+  width: 12px;
+  height: 12px;
+  margin-right: 10px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  transition: transform 500ms var(--k-ease);
+}
+:root[data-theme="day"] .k-half {
+  transform: rotate(180deg);
+}
+.k-t-night {
+  display: none;
+}
+:root[data-theme="day"] .k-t-day {
+  display: none;
+}
+:root[data-theme="day"] .k-t-night {
+  display: inline;
+}
+
+/* A ruled edge that reads how far down the page you are. */
+.k-gauge {
+  position: relative;
+  height: 8px;
+  border-top: 1px solid var(--color-hair);
+  background:
+    repeating-linear-gradient(90deg, var(--color-brass-deep) 0 1px, transparent 1px 60px) left top / 100% 7px no-repeat,
+    repeating-linear-gradient(90deg, var(--color-hair) 0 1px, transparent 1px 12px) left top / 100% 4px no-repeat;
+}
+.k-gauge i {
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: calc(var(--p, 0) * 100%);
+  height: 1px;
+  background: var(--k-brass);
+}
+.k-gauge b {
+  position: absolute;
+  left: calc(var(--p, 0) * 100%);
+  top: -1px;
+  width: 1px;
+  height: 9px;
+  background: var(--k-brass);
+}
+
+@media (max-width: 760px) {
+  .k-nav {
+    order: 5;
+    width: 100%;
+    border-top: 1px solid var(--color-hair);
+  }
+  .k-bar-in {
+    gap: 10px 12px;
+    padding-top: 10px;
+  }
+  .k-cta {
+    display: none;
+  }
+  .k-logo img {
+    width: 150px;
+  }
+}
+@media (max-width: 1040px) and (min-width: 761px) {
+  .k-cta {
+    display: none;
+  }
+  .k-bar-in {
+    gap: 10px 12px;
+  }
+  .k-logo img {
+    width: 150px;
+  }
+  .k-nav {
+    gap: 16px;
+  }
+  .k-nav a {
+    letter-spacing: 0.1em;
+  }
+}
+@media (max-width: 560px) {
+  .k-nav {
+    gap: 0 16px;
+    flex-wrap: wrap;
+  }
+  .k-nav a {
+    letter-spacing: 0.1em;
+  }
+  .k-nav .k-pre {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------- footer */
+
+.k-foot {
+  position: relative;
+  border-top: 1px solid var(--color-hair);
+  padding-block: 0 52px;
+  background: var(--color-paper);
+}
+.k-foot .k-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  align-items: center;
+}
+.k-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-ink);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--k-brass) 60%, transparent);
+  transition: text-decoration-color 200ms var(--k-ease), text-underline-offset 200ms var(--k-ease);
+}
+.k-foot a:hover {
+  text-decoration-color: var(--k-brass);
+  text-underline-offset: 6px;
+}
+.k-foot .k-wrap.k-signoff {
+  flex-wrap: nowrap;
+  gap: clamp(24px, 4vw, 56px);
+  padding-block: 40px 32px;
+}
+.k-big-mark {
+  flex: 0 0 clamp(148px, 19vw, 232px);
+  aspect-ratio: 202 / 156;
+}
+.kmark {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.mk-l {
+  fill: none;
+  stroke: var(--mk);
+  stroke-width: 0.8;
+  opacity: 0.55;
+}
+.mk-p {
+  fill: var(--mk);
+}
+.mk-c {
+  fill: none;
+  stroke: var(--mk);
+  stroke-width: 0.9;
+  opacity: 0.7;
+}
+.kmark text {
+  font: italic 600 14px var(--font-display);
+  fill: var(--mk);
+}
+.k-signoff p {
+  margin: 0;
+  font: italic 500 clamp(1.2rem, 2.2vw, 1.75rem) / 1.45 var(--font-display);
+  letter-spacing: 0;
+  text-transform: none;
+  counter-reset: mk;
+}
+.k-signoff p span {
+  display: block;
+  counter-increment: mk;
+  padding-left: 1.5em;
+  text-indent: -1.5em;
+}
+.k-signoff p span::before {
+  content: counter(mk);
+  display: inline-block;
+  width: 1.5em;
+  text-indent: 0;
+  font-style: normal;
+  opacity: 0.65;
+  font-variant-numeric: lining-nums;
+}
+.k-foot .k-wrap.k-colophon {
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-hair);
+  font: italic 500 1.0625rem/1.5 var(--font-display);
+  color: var(--color-ink-faint);
+}
+.k-colophon p {
+  margin: 0;
+}
+@media (max-width: 560px) {
+  .k-foot .k-wrap.k-signoff {
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+  .k-signoff p {
+    flex: 1 1 100%;
+  }
+}
+
+/* The corner button: back to the top. */
+.k-top {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 40;
+  width: 56px;
+  height: 56px;
+  padding: 8px;
+  border: 1px solid color-mix(in srgb, var(--mk) 24%, transparent);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--color-paper) 88%, transparent);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+}
+.k-top.up {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.k-top:hover {
+  border-color: var(--mkn);
+}
+.k-top:active {
+  transform: scale(0.96);
+}
+@media (max-width: 560px) {
+  .k-top {
+    width: 48px;
+    height: 48px;
+    padding: 7px;
+    right: 12px;
+    bottom: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k-btn,
+  .k-half,
+  .k-top,
+  .k-nav a::after,
+  .k-foot a {
+    transition: none;
+  }
+}
