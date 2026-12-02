@@ -185,7 +185,8 @@
 }
 .k-gauge b {
   position: absolute;
-  left: calc(var(--p, 0) * 100%);
+  /* Stop 1px short, so the tick at the end does not widen the page. */
+  left: calc(var(--p, 0) * (100% - 1px));
   top: -1px;
   width: 1px;
   height: 9px;

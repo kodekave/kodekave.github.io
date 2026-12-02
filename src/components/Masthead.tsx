@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Pattern from "./Pattern";
 import PortraitCard from "./PortraitCard";
 import type { PatternKind } from "@/lib/patterns";
@@ -58,9 +57,10 @@ export default function Masthead({
                   <li key={crumb.name} className="flex items-center gap-2.5">
                     {i > 0 && <span aria-hidden="true">/</span>}
                     {crumb.href ? (
-                      <Link href={crumb.href} className="link-rule">
+                      // Plain anchor: Home is a static file, not a Next route.
+                      <a href={crumb.href} className="link-rule">
                         {crumb.name}
-                      </Link>
+                      </a>
                     ) : (
                       <span aria-current="page">{crumb.name}</span>
                     )}

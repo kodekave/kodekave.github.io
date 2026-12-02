@@ -266,12 +266,9 @@ export default function ComparisonPage() {
                 what the function actually is
               </Link>
               , then{" "}
-              <Link
-                href="/services"
-                className="ref"
-              >
+              <a href="/services/" className="ref">
                 how I work with founders
-              </Link>
+              </a>
               .
             </p>
           </Reveal>
