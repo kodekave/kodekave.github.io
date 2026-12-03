@@ -1,32 +1,23 @@
 #!/usr/bin/env python3
-"""Regenerate the social card and the favicon.
+"""Regenerate the favicon, and the renderer the share cards use.
 
-The two images are drawn as small HTML pages (the *.html.tmpl files beside
-this script) and rendered by headless Chrome, so they use the same fonts and
-the same sketch portrait as the site rather than a re-creation in an image
-library. To restyle them, edit the templates and run this again.
+The images are drawn as small HTML pages (the *.html.tmpl files beside these
+scripts) and rendered by headless Chrome. To restyle one, edit its template and
+run its script again.
 
-    npm run build                                  # the fonts come from out/
     python3 scripts/brand-assets/build.py
 
 Writes:
-    public/images/og-card.jpg    1200 x 630, the link-preview card
     src/app/favicon.ico          16, 32, 48 and 256 px, a 3D wireframe K drawn
                                  separately for each size
 
-The card is rendered at twice its size and scaled down, so the hairline
-Lorenz butterfly and the sketch keep their detail. It uses the transparent
-sketch (`public/images/portrait-2x.webp`) over its paper halo, drawn by
-scripts/engrave.py, and the Lorenz drawing from src/lib/patterns.ts. The
-per-page and per-post cards are og-pages.py, which reuses `render` below.
+The link-preview cards are og-pages.py, which reuses `render` below.
 
 Needs Pillow (python3 -m pip install pillow) and Google Chrome. Set CHROME to
 use a different binary. Chrome is run with a throwaway profile so it never
 touches a running browser.
 """
-import glob
 import os
-import re
 import subprocess
 import tempfile
 from pathlib import Path
@@ -38,25 +29,6 @@ HERE = Path(__file__).resolve().parent
 CHROME = os.environ.get(
     "CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 )
-
-
-def font_file(family: str, weight: str | None = None) -> Path:
-    """The latin subset of an upright face, as next/font shipped it into out/."""
-    css = "".join(
-        Path(p).read_text() for p in glob.glob(str(ROOT / "out/_next/static/chunks/*.css"))
-    )
-    wanted = "font-family:" + family.replace(" ", "") + ";"
-    for block in re.findall(r"@font-face\{([^}]*)\}", css):
-        flat = block.replace(" ", "").replace('"', "").replace("'", "")
-        if wanted not in flat or "font-style:italic" in flat:
-            continue
-        if weight and f"font-weight:{weight}" not in flat:
-            continue
-        if "U+??,U+131" not in flat:
-            continue  # not the latin subset
-        name = re.search(r"url\(([^)]+)\)", block).group(1).split("/")[-1]
-        return ROOT / "out/_next/static/media" / name
-    raise SystemExit(f"No latin {family} face found in out/ — run `npm run build` first.")
 
 
 def render(
@@ -100,22 +72,6 @@ def render(
 
 
 def main() -> None:
-    newsreader = font_file("Newsreader")
-    card = render(
-        "card.html.tmpl",
-        (1200, 630),
-        {
-            "NEWSREADER": newsreader,
-            "PLEX": font_file("IBM Plex Mono", "400"),
-            "PORTRAIT": ROOT / "public/images/portrait-2x.webp",
-            "HALO": ROOT / "public/images/portrait-halo.png",
-        },
-        scale=2,
-    )
-    card.convert("RGB").save(
-        ROOT / "public/images/og-card.jpg", quality=90, optimize=True, progressive=True
-    )
-
     # The favicon is a 3D wireframe K, drawn as a CAD viewport (see the
     # template). Detail has to follow the size: the full view with grid, axes
     # and vertex grips at 256 px; every edge at 48; no hidden lines at 32; and
@@ -139,7 +95,7 @@ def main() -> None:
         sizes=[(n, n) for n in sorted(frames)],
         append_images=[frames[n] for n in sorted(frames) if n != 256],
     )
-    print("Wrote public/images/og-card.jpg and src/app/favicon.ico")
+    print("Wrote src/app/favicon.ico")
 
 
 if __name__ == "__main__":

@@ -187,12 +187,12 @@ Crop framing and the navy/khaki duotone are still controlled by the
 
 ## Social sharing image
 
-`public/images/og-card.jpg` is the 1200x630 card used for every page's
-`og:image` and Twitter card. It is a generated composite, not a photo — if
-the tagline or name changes, regenerate it: run `npm run build`, then
-`python3 scripts/brand-assets/build.py` (it also redraws `src/app/favicon.ico`),
-and bump the `?v=` on `OG_IMAGE.url` in `src/lib/site.ts` so link previews
-fetch the new card. A portrait headshot must not be used here;
+`public/images/og-card.jpg` is the 1200x630 card for the home page and any
+page without its own; `public/images/og/` holds one per page and post. All are
+generated: if a heading or the home page's opening lines change, edit and run
+`python3 scripts/brand-assets/og-pages.py`, then bump the `?v=` on the image
+URLs (`src/lib/site.ts`, `src/lib/seo.ts`, the pages in `public/`) so link
+previews fetch the new card. A portrait headshot must not be used here;
 `summary_large_image` centre-crops it to a sliver.
 
 ## Wiring up real forms later
