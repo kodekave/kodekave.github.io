@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>(function(){var t=new URLSearchParams(location.search).get("theme");if(!t){try{t=localStorage.getItem("k-theme")}catch(e){}}document.documentElement.setAttribute("data-theme",t==="day"?"day":"night")})()</script>
+<script>(function(){var t=new URLSearchParams(location.search).get("theme");if(t!=="day"&&t!=="night"){try{t=localStorage.getItem("k-theme-pick")}catch(e){}}if(t!=="day"&&t!=="night")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day";document.documentElement.setAttribute("data-theme",t)})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>/* Generated from tokens.json by deck/build_deck.py. Do not edit by hand. */
 :root {
@@ -555,11 +555,13 @@ button,input,select,textarea{font-family:inherit}nav[aria-label="Main"] a.label{
 <script>
 (function(){var r=document.documentElement,b=document.getElementById('theme');
 function set(t){if(t==='day'){r.dataset.theme='day'}else{delete r.dataset.theme}
-var w=t==='day'?'Night':'Day';b.querySelector('.t').textContent=w;b.setAttribute('aria-label','Switch to '+w+' mode');
-try{localStorage.setItem('k-theme',t)}catch(e){}}
-var q=new URLSearchParams(location.search).get('theme'),s;try{s=localStorage.getItem('k-theme')}catch(e){}
-set(q||s||'night');b.hidden=false;
-b.addEventListener('click',function(){set(r.dataset.theme==='day'?'night':'day')})})();
+var w=t==='day'?'Night':'Day';b.querySelector('.t').textContent=w;b.setAttribute('aria-label','Switch to '+w+' mode')}
+set(r.dataset.theme==='day'?'day':'night');b.hidden=false;
+b.addEventListener('click',function(){var t=r.dataset.theme==='day'?'night':'day';set(t);
+try{localStorage.setItem('k-theme-pick',t)}catch(e){}});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(e){
+var held=new URLSearchParams(location.search).get('theme');try{held=held||localStorage.getItem('k-theme-pick')}catch(x){}
+if(!held)set(e.matches?'night':'day')})})();
 
 (function(){
 var tour=document.querySelector('.tour');if(!tour)return;

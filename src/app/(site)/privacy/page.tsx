@@ -92,10 +92,10 @@ export default function PrivacyPage() {
             <h2>What stays on your device</h2>
             <p>
               The switch in the top bar sets the Night or Day page. Your choice
-              is saved in your browser, under the name <code>k-theme</code>, so
-              the site opens the way you left it. It never leaves your device,
+              is saved in your browser, under the name <code>k-theme-pick</code>,
+              so the site opens the way you left it. It never leaves your device,
               and clearing your browser&rsquo;s site data removes it. Until you
-              choose, the site opens in Night.
+              choose, the site follows your device&rsquo;s light or dark setting.
             </p>
             <p>
               Where a page shows the time in India (in the footer), it is worked
