@@ -4,7 +4,8 @@
  * The same design as the five static pages in /public (Home, Services, About,
  * Playbook, Dispatch), rewritten for this app's tokens in globals.css. Every
  * class is prefixed k- so nothing here touches the Tailwind pages around it.
- * Night is the default; Day is `:root[data-theme="day"]`.
+ * Night is the base palette; Day is `:root[data-theme="day"]`. Which one shows
+ * first follows the device (lib/theme.ts).
  */
 
 @view-transition {

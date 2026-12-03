@@ -9,25 +9,34 @@
  *
  * Which theme a visitor sees: `?theme=day` or `?theme=night` in the address, else
  * the one they last chose with the switch in the header, kept in this browser,
- * else Night. `themeInit` runs in the page's head, before anything paints, so
- * the other theme never flashes first. The admin editor is left in Day.
+ * else the device's own light or dark setting, followed as it changes.
+ * `themeInit` runs in the page's head, before anything paints, so the other theme
+ * never flashes first. The admin editor is left in Day.
  */
 
 export type Theme = "night" | "day";
 
-export const THEME_KEY = "k-theme";
+/** Written only when the visitor presses the switch. The older `k-theme` was
+ *  also written on a plain page load, so it is no longer read. */
+export const THEME_KEY = "k-theme-pick";
+
+const EVENT = "themechange";
 
 /** Inline in <head>, ahead of first paint. Plain ES5 on purpose. */
 export const themeInit = `(function(){try{
-var d=document.documentElement,t=null;
+var d=document.documentElement,m=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
+function held(){var t=null;
 try{t=new URLSearchParams(location.search).get("theme")}catch(e){}
 if(t!=="day"&&t!=="night"){try{t=localStorage.getItem("${THEME_KEY}")}catch(e){}}
-if(t!=="day"&&t!=="night")t="night";
 if(location.pathname.indexOf("/admin")===0)t="day";
-d.setAttribute("data-theme",t);
+return t==="day"||t==="night"?t:null}
+function device(){return m&&m.matches?"night":"day"}
+d.setAttribute("data-theme",held()||device());
+if(m&&m.addEventListener)m.addEventListener("change",function(){
+if(held())return;
+d.setAttribute("data-theme",device());
+window.dispatchEvent(new CustomEvent("${EVENT}",{detail:device()}))});
 }catch(e){}})();`;
-
-const EVENT = "themechange";
 
 export function currentTheme(): Theme {
   if (typeof document === "undefined") return "night";
