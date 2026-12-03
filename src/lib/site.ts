@@ -64,8 +64,8 @@ export function absoluteUrl(path = "/"): string {
 export const OG_IMAGE = {
   // The `?v=` is a cache-buster: LinkedIn, Slack and Facebook keep a share
   // image by its URL for days, so bump it whenever the card is regenerated.
-  url: "/images/og-card.jpg?v=3",
+  url: "/images/og-card.jpg?v=4",
   width: 1200,
   height: 630,
-  alt: "Komal Kedarnath — Helping founders build from idea to execution",
+  alt: "Hey. This is Kompound HQ. Welcome.",
 };

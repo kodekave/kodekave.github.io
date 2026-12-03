@@ -14,7 +14,7 @@ import { education, profile, recognition } from "@/lib/content";
 function pageImage(pagePath: string, alt: string): typeof OG_IMAGE {
   const key = pagePath.replace(/^\/+|\/+$/g, "").replace(/\//g, "-");
   if (key && existsSync(join(process.cwd(), "public", "images", "og", `${key}.jpg`))) {
-    return { url: `/images/og/${key}.jpg?v=1`, width: 1200, height: 630, alt };
+    return { url: `/images/og/${key}.jpg?v=2`, width: 1200, height: 630, alt };
   }
   return OG_IMAGE;
 }
