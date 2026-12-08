@@ -4,7 +4,16 @@
   const SB = (window.SB = window.SB || {});
   const S = (SB.story = {});
 
-  S.names = { she: 'Archana', he: 'kk' };   /* the user's words: the girl in New York is Archana, the guy in Bangalore is kk */
+  /* Names are not kept in this file. They come from the link: ...#she=Name&he=Name (the part after # never reaches a server).
+     Without them the story uses these stand-ins, and the end card can change them. */
+  S.names = { she: 'Maya', he: 'Dev' };
+  (function () {
+    const q = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+    const clean = (s) => (s || '').replace(/[^\p{L}\p{M} .’-]/gu, '').trim().slice(0, 16);
+    const a = clean(q.get('she')), b = clean(q.get('he'));
+    if (a) S.names.she = a;
+    if (b) S.names.he = b;
+  })();
   S.cities = { she: 'New York', he: 'Bangalore' };
   S.km = 13368;                        /* New York to Bangalore, great circle, city centres */
   S.last = [2026, 10, 16];             /* the last time they saw each other: year, month, day. Change this and the days follow */

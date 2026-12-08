@@ -5,6 +5,7 @@
   const M = Math, clamp = SB.clamp, smooth = SB.smooth, range = SB.range, win = SB.win;
   const $ = (id) => document.getElementById(id);
   const qs = new URLSearchParams(location.search);
+  const N0 = { she: S.names.she, he: S.names.he };   /* names as story.js set them: from the link, else the stand-ins */
   const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   const cv = $('c'), scrim = $('scrim'), beatsEl = $('beats'), stamp = $('stamp'), stampHm = $('stampHm'), stampAp = $('stampAp'), stampWhere = $('stampWhere');
@@ -274,7 +275,7 @@
   });
   namesForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    S.names.she = esc(inShe.value) || 'Archana'; S.names.he = esc(inHe.value) || 'kk';
+    S.names.she = esc(inShe.value) || N0.she; S.names.he = esc(inHe.value) || N0.he;
     inShe.value = S.names.she; inHe.value = S.names.he;
     fillText();
     namesForm.classList.remove('open'); btnNames.setAttribute('aria-expanded', 'false');
@@ -312,6 +313,7 @@
   }
 
   function boot() {
+    inShe.value = N0.she; inHe.value = N0.he;
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     if (qs.has('dev')) document.body.classList.add('dev');
     lastCW = document.documentElement.clientWidth || innerWidth; lastCH = innerHeight;
