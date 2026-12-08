@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<title>The Sky Between Us</title>
+<meta name="theme-color" content="#0b1034">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+
+<div id="stage"><canvas id="c" aria-hidden="true"></canvas></div>
+<div id="scrim" aria-hidden="true"></div>
+<div id="beats" aria-hidden="true"></div>
+
+<div id="stamp" aria-hidden="true">
+  <div class="clock"><span class="hm" id="stampHm">3:07</span><span class="ap" id="stampAp">a.m.</span></div>
+  <div class="where" id="stampWhere"></div>
+</div>
+
+<div id="hud" aria-hidden="true">
+  <svg viewBox="0 0 560 30" preserveAspectRatio="none">
+    <path id="hudLine" d="M10 20 C 110 2, 210 34, 300 17 S 480 4, 550 20" fill="none" stroke="rgba(251,241,220,.7)" stroke-width="1.6" stroke-dasharray="1 7" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    <circle cx="10" cy="20" r="4" fill="#fbf1dc"/>
+    <circle cx="550" cy="20" r="4" fill="#fbf1dc"/>
+    <g id="hudPlane"><path d="M-9 -2 L10 -6 L2 0 L10 6 Z" fill="#ffbe5c"/></g>
+  </svg>
+  <div class="row"><span id="hudA">New York</span><span class="km" id="hudKm">13,368 km</span><span id="hudB">Bangalore</span></div>
+</div>
+
+<div id="controls">
+  <button class="ibtn" id="btnSound" type="button" aria-pressed="true" aria-label="Sound">
+    <svg viewBox="0 0 24 24" class="on" aria-hidden="true"><path d="M4 9.5v5h3.6L12 18.5v-13L7.6 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18 6.5a8 8 0 0 1 0 11"/></svg>
+    <svg viewBox="0 0 24 24" class="off" aria-hidden="true"><path d="M4 9.5v5h3.6L12 18.5v-13L7.6 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+  </button>
+  <button class="ibtn" id="btnDrift" type="button" aria-pressed="false" aria-label="Let it drift">
+    <svg viewBox="0 0 24 24" class="on" aria-hidden="true"><path d="M8 5.5v13M16 5.5v13"/></svg>
+    <svg viewBox="0 0 24 24" class="off" aria-hidden="true"><path d="M8 5.2l11 6.8-11 6.8z"/></svg>
+  </button>
+</div>
+
+<main id="intro">
+  <div class="wrap">
+    <h1>The Sky<br>Between Us</h1>
+    <p class="sub">A small story about a very long distance.</p>
+    <div class="btns">
+      <button class="btn primary" id="btnBegin" type="button">Begin</button>
+      <button class="btn" id="btnDrift0" type="button">Let it drift</button>
+    </div>
+    <p class="hint" id="hint">Scroll to move through it. Sound is on; headphones help. <button id="btnQuiet" type="button">Start quietly</button></p>
+  </div>
+</main>
+
+<section id="end" aria-label="The end">
+  <div class="card">
+    <h2>The End</h2>
+    <p>Same moon. Same window. Same time zone.</p>
+    <div class="btns">
+      <button class="btn primary" id="btnReplay" type="button">Fly it again</button>
+      <button class="btn" id="btnNames" type="button" aria-expanded="false" aria-controls="names">Change the names</button>
+    </div>
+    <form id="names" autocomplete="off">
+      <label for="inShe">Her name</label>
+      <input id="inShe" type="text" maxlength="16">
+      <label for="inHe">His name</label>
+      <input id="inHe" type="text" maxlength="16">
+      <div class="btns"><button class="btn primary" id="btnApply" type="submit">Use these names</button></div>
+    </form>
+  </div>
+</section>
+
+<div id="loader"><div class="box">
+  <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 30 L60 6 L36 58 L28 36 Z" fill="#fbf1dc"/><path d="M28 36 L60 6" stroke="#9fb0d8" stroke-width="2" fill="none"/><path d="M28 36 L30 50 L36 58" fill="#c9d6ee"/></svg>
+  <div>Folding paper planes</div>
+  <div class="bar"><i id="loadBar"></i></div>
+</div></div>
+
+<div id="scroller"></div>
+<section class="sr-only" id="transcript" aria-label="The story as text"></section>
+<div id="dev"></div>
+<noscript>This story is drawn live in your browser, so it needs JavaScript. In short: two people, New York and Bangalore, one very long flight, one tree, one hug.</noscript>
+
+<script src="js/core.js"></script>
+<script src="js/story.js"></script>
+<script src="js/art.js"></script>
+<script src="js/world.js"></script>
+<script src="js/nyc.js"></script>
+<script src="js/blr.js"></script>
+<script src="js/chars.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/flight.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
