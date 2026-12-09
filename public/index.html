@@ -357,7 +357,15 @@ footer{position:relative;background:var(--paper)}
 .orbit-top:hover{border-color:var(--mkn)}
 .orbit-top:active{transform:scale(.96)}
 @media (max-width:560px){footer .wrap.signoff{flex-wrap:wrap;gap:18px}.signoff p{flex:1 1 100%}.orbit-top{width:48px;height:48px;padding:7px;right:12px;bottom:12px}}
-footer .signoff{flex-wrap:nowrap}</style>
+footer .signoff{flex-wrap:nowrap}
+/* flags around the globe (Figure 2) */
+#gflags{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .5s}
+#gflags.on{opacity:1}
+#gflags .gf{position:absolute;left:0;top:0;width:30px;height:20px;border-radius:2px;box-shadow:0 0 0 1px var(--rule);will-change:transform,opacity;overflow:hidden;background:var(--surface)}
+#gflags .gf svg{display:block;width:100%;height:100%}
+@media (max-width:899px){#gflags{display:none}}
+@media (prefers-reduced-motion:reduce){#gflags .gf{transition:none}}
+</style>
 <title>Helping founders build from idea to execution — Komal Kedarnath</title>
 <meta name="description" content="Komal Kedarnath helps founders build from idea to execution: four ventures across India, the Maldives, the US and the UK in more than six years.">
 <link rel="author" href="https://komalkedarnath.wiki/">
@@ -693,6 +701,7 @@ void main() {
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniformMatrix4fv(U.uVP, false, matrix(cv.width / cv.height)); gl.uniform1f(U.uT, T);
     for (let i = 0; i < 5; i++) gl.uniform1f(U["uW" + i], w[i]);
+    window.__gg = { x: (ox * 0.5 + 0.5) * innerWidth, y: (0.5 - oy * 0.5) * innerHeight, r: 0.433 * sc * innerHeight };
     gl.uniform1f(U.uScale, sc); gl.uniform2f(U.uOff, ox, oy); gl.uniform1f(U.uYaw, yaw); gl.uniform1f(U.uPitch, pit); gl.uniform1f(U.uGlobe, glob);
     gl.uniform1f(U.uCalm, calm); gl.uniform1f(U.uAlpha, night ? 0.55 : 1); gl.uniform1f(U.uPx, dpr * clamp(innerHeight / 900, 0.7, 1.2)); gl.uniform1f(U.uNight, night);
     gl.uniform3fv(U.uC0, c0); gl.uniform3fv(U.uC1, c1); gl.uniform3fv(U.uC2, c2);
@@ -851,6 +860,36 @@ var meta=document.createElement('meta');meta.name='theme-color';document.head.ap
 function tint(){var s=getComputedStyle(document.body);meta.content=s.getPropertyValue('--bg').trim()||s.getPropertyValue('--paper').trim()}
 new MutationObserver(tint).observe(root,{attributes:true,attributeFilter:['data-theme']});tint();
 turn();
+})();
+</script>
+<div id="gflags" aria-hidden="true"><span class="gf" data-i="0" title="India"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#ff9933"/><rect y="6.67" width="30" height="6.66" fill="#fff"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.5" fill="none" stroke="#000080" stroke-width=".5"/><circle cx="15" cy="10" r=".5" fill="#000080"/></svg></span><span class="gf" data-i="1" title="Maldives"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#d21034"/><rect x="6" y="4" width="18" height="12" fill="#007e3a"/><circle cx="14.2" cy="10" r="3.7" fill="#fff"/><circle cx="15.7" cy="10" r="3.2" fill="#007e3a"/></svg></span><span class="gf" data-i="2" title="United States"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect y="0.000" width="30" height="1.538" fill="#b22234"/><rect y="3.077" width="30" height="1.538" fill="#b22234"/><rect y="6.154" width="30" height="1.538" fill="#b22234"/><rect y="9.231" width="30" height="1.538" fill="#b22234"/><rect y="12.308" width="30" height="1.538" fill="#b22234"/><rect y="15.385" width="30" height="1.538" fill="#b22234"/><rect y="18.462" width="30" height="1.538" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/><circle cx="1.3" cy="1.2" r=".42" fill="#fff"/><circle cx="3.6" cy="1.2" r=".42" fill="#fff"/><circle cx="5.9" cy="1.2" r=".42" fill="#fff"/><circle cx="8.2" cy="1.2" r=".42" fill="#fff"/><circle cx="10.5" cy="1.2" r=".42" fill="#fff"/><circle cx="1.3" cy="3.3" r=".42" fill="#fff"/><circle cx="3.6" cy="3.3" r=".42" fill="#fff"/><circle cx="5.9" cy="3.3" r=".42" fill="#fff"/><circle cx="8.2" cy="3.3" r=".42" fill="#fff"/><circle cx="10.5" cy="3.3" r=".42" fill="#fff"/><circle cx="1.3" cy="5.4" r=".42" fill="#fff"/><circle cx="3.6" cy="5.4" r=".42" fill="#fff"/><circle cx="5.9" cy="5.4" r=".42" fill="#fff"/><circle cx="8.2" cy="5.4" r=".42" fill="#fff"/><circle cx="10.5" cy="5.4" r=".42" fill="#fff"/><circle cx="1.3" cy="7.5" r=".42" fill="#fff"/><circle cx="3.6" cy="7.5" r=".42" fill="#fff"/><circle cx="5.9" cy="7.5" r=".42" fill="#fff"/><circle cx="8.2" cy="7.5" r=".42" fill="#fff"/><circle cx="10.5" cy="7.5" r=".42" fill="#fff"/></svg></span><span class="gf" data-i="3" title="United Kingdom"><svg viewBox="0 0 30 20"><defs><clipPath id="gbc"><rect width="30" height="20"/></clipPath></defs><rect width="30" height="20" fill="#012169"/><g clip-path="url(#gbc)"><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="3.6"/><path d="M0 0L30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.2"/></g><path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="6"/><path d="M15 0V20M0 10H30" stroke="#c8102e" stroke-width="3.4"/></svg></span></div>
+<script>
+(function () {
+  var box = document.getElementById("gflags"); if (!box) return;
+  var fl = [].slice.call(box.querySelectorAll(".gf")), reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var sm = 0, last = 0, E = 1.12;
+  function pos() {
+    var g = window.__gg, st = document.getElementById("stage-globe");
+    if (!g || !st || innerWidth < 900) { box.classList.remove("on"); return; }
+    var r = st.getBoundingClientRect(), vh = innerHeight;
+    var pr = Math.min(0.999, Math.max(0, -r.top / Math.max(1, r.height - vh))), p = pr * 3, s = Math.floor(p), u = p - s, f = s + u * u * (3 - 2 * u);
+    var live = r.top < vh * 0.35 && r.bottom > vh * 0.65;
+    box.classList.toggle("on", live);
+    var now = performance.now(), dt = Math.min(0.25, (now - last) / 1000 || 0.016); last = now;
+    sm += (f - sm) * (reduce ? 1 : 1 - Math.exp(-dt / 0.35));
+    var t = reduce ? 0 : now / 1000;
+    for (var i = 0; i < fl.length; i++) {
+      var d = i - sm, near = Math.max(0, 1 - Math.abs(d));
+      var th = Math.PI + d * Math.PI / 2 + (reduce ? 0 : Math.sin(t * 0.25) * 0.06);
+      var rx = g.r * E + 14, ry = g.r * E + 8;
+      var x = g.x + Math.cos(th) * rx, y = g.y + Math.sin(th) * ry;
+      var sc = 0.8 + 0.5 * near, tilt = reduce ? 0 : Math.sin(t * 0.7 + i * 1.9) * 2 + (d) * 3;
+      fl[i].style.transform = "translate3d(" + (x - 15).toFixed(1) + "px," + (y - 10).toFixed(1) + "px,0) rotate(" + tilt.toFixed(2) + "deg) scale(" + sc.toFixed(3) + ")";
+      fl[i].style.opacity = (0.5 + 0.5 * near).toFixed(2);
+    }
+  }
+  function loop() { pos(); requestAnimationFrame(loop); }
+  requestAnimationFrame(loop);
 })();
 </script>
 </body>
