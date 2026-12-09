@@ -376,20 +376,21 @@ var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 [].slice.call(document.querySelectorAll('[data-plate]')).forEach(function(sec){
 var hold=0,all=[].slice.call(sec.querySelectorAll('[data-part]')),rows=[].slice.call(sec.querySelectorAll('.xrow[data-part]'));
 if(!rows.length)return;
-function pick(n){all.forEach(function(el){var on=el.getAttribute('data-part')===n;el.classList.toggle('on',on);
-if(el.getAttribute('role')==='button'){el.setAttribute('aria-pressed',on)}})}
-function go(n){pick(n);hold=Date.now()+900;var row=sec.querySelector('.xrow[data-part="'+n+'"]'),r=row.getBoundingClientRect();
-if(r.top<90||r.bottom>innerHeight){row.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})}}
+function pick(n,src){all.forEach(function(el){var on=el.getAttribute('data-part')===n;el.classList.toggle('on',on);
+if(el.getAttribute('role')==='button'){el.setAttribute('aria-pressed',on)}});sec.dispatchEvent(new CustomEvent('xpick',{detail:{n:+n,src:src||'click'}}))}
+function go(n,still){pick(n,'click');hold=Date.now()+900;var row=sec.querySelector('.xrow[data-part="'+n+'"]'),r=row.getBoundingClientRect();
+if(!still&&(r.top<90||r.bottom>innerHeight)){row.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})}}
+sec.addEventListener('xset',function(e){go(String(e.detail.n),true)});
 [].slice.call(sec.querySelectorAll('.xc')).forEach(function(c){var n=c.getAttribute('data-part');
 c.addEventListener('click',function(){go(n)});
 c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go(n)}})});
 rows.forEach(function(row){var n=row.getAttribute('data-part');
-row.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){hold=Date.now()+900;pick(n)}});
-row.addEventListener('focusin',function(){hold=Date.now()+900;pick(n)})});
+row.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){hold=Date.now()+900;pick(n,'hover')}});
+row.addEventListener('focusin',function(){hold=Date.now()+900;pick(n,'hover')})});
 function read(){if(Date.now()<hold)return;var mid=innerHeight*.52,best=rows[0],gap=1e9;
 rows.forEach(function(row){var r=row.getBoundingClientRect(),dist=Math.abs((r.top+r.bottom)/2-mid);if(dist<gap){gap=dist;best=row}});
-pick(best.getAttribute('data-part'))}
-addEventListener('scroll',read,{passive:true});pick('1')});
+pick(best.getAttribute('data-part'),'scroll')}
+addEventListener('scroll',read,{passive:true});pick('1','init')});
 })();
 </script>
 <script>
