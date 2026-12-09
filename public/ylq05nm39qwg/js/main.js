@@ -19,7 +19,7 @@
   const view = { cw: 2, ch: 2, dpr: 1, k: 1, W: 1000, H: 1000, bloom: null, vig: null, grainPat: null, moon: null, milky: null };
   let Lg = null;
   const st = {
-    v: 0, target: 0, time: 0, last: 0, drift: false, wasDrift: false, introOn: true, started: false, ready: false, frozen: false,
+    v: 0, u: 0, target: 0, time: 0, last: 0, drift: false, wasDrift: false, introOn: true, started: false, ready: false, frozen: false,
     max: 1, lastWrite: -99, fade: 0, fadeDir: 0, replaying: false, dprMax: M.min(window.devicePixelRatio || 1, 1.5), ft: 16.7, dts: [], readyAt: 0, lastAdapt: 0, frames: 0, fps: 60, fpsT: 0, grainT: 0
   };
 
@@ -37,8 +37,8 @@
   }
 
   function layout() {
-    const frac = S.T.total > 0 ? st.target / S.T.total : 0;
-    scroller.style.height = ((S.T.total + 1) * innerHeight) + 'px';
+    const frac = S.U > 0 ? st.target / S.U : 0;
+    scroller.style.height = ((S.U + 1) * innerHeight) + 'px';
     st.max = M.max(1, document.documentElement.scrollHeight - innerHeight);
     if (!st.drift && st.started) { st.lastWrite = frac * st.max; window.scrollTo(0, st.lastWrite); }
   }
@@ -79,7 +79,7 @@
     for (const it of items) if (it.b.html) it.el.innerHTML = S.fill(it.b.html);
     hudA.textContent = S.cities.she; hudB.textContent = S.cities.he;
     const rows = [];
-    for (const b of S.beats) rows.push([b.v[0], S.fill(b.html).replace(/<[^>]+>/g, '')]);
+    for (const b of S.beats) rows.push([b.ord != null ? b.ord : b.v[0], S.fill(b.html).replace(/<[^>]+>/g, '')]);
     for (const s of S.stats) rows.push([s.v[0], s.n + ' ' + s.l]);
     rows.sort((a, b) => a[0] - b[0]);
     transcript.textContent = '';
@@ -88,15 +88,15 @@
     lastStamp = '';
   }
 
-  function updateText(v) {
+  function updateText(v, u) {
     let bottomO = 0, topO = 0;
     for (const it of items) {
-      const b = it.b, a = b.v[0], z = b.v[1], f = M.min(0.12, (z - a) * 0.3);
-      const o = win(v, a, a + f, z - f, z);
+      const b = it.b, a = b.v[0], z = b.v[1], f = M.min(0.12, (z - a) * 0.3), x = b.u ? u : v;
+      const o = win(x, a, a + f, z - f, z);
       const on = o > 0.004;
       if (on !== it.on) { it.el.classList.toggle('on', on); it.on = on; }
       if (on) {
-        const ty = (1 - smooth(range(v, a, a + f))) * 14 - smooth(range(v, z - f, z)) * 6;
+        const ty = (1 - smooth(range(x, a, a + f))) * 14 - smooth(range(x, z - f, z)) * 6;
         if (M.abs(o - it.o) > 0.002) { it.el.style.setProperty('--o', o.toFixed(3)); it.o = o; }
         it.el.style.setProperty('--ty', ty.toFixed(1) + 'px');
         if (it.bottom) { if (o > bottomO) bottomO = o; } else if (o > topO) topO = o;
@@ -132,7 +132,7 @@
     if (on !== endEl.classList.contains('on')) endEl.classList.toggle('on', on);
   }
 
-  function updateAll(v) { updateText(v); updateStamp(v); updateHud(v); updateEnd(v); }
+  function updateAll(v, u) { updateText(v, u == null ? S.uOf(v) : u); updateStamp(v); updateHud(v); updateEnd(v); }
 
   /* ---------- one frame of picture ---------- */
   function render(v, time) {
@@ -141,6 +141,8 @@
     const fl = SC.isFlight(v);
     const r = fl ? FL.draw(ctx, Lg, view, v, time) : SC.draw(ctx, Lg, view, v, time);
     const T = r.T;
+    const sat = S.sat(v, st.u);
+    cv.style.filter = sat < 0.995 ? 'saturate(' + sat.toFixed(3) + ')' : '';
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
     SC.wipe(ctx, view, v, time, T);
     A.bloom(ctx, view, 0.09 + 0.09 * T.lamp);
@@ -169,7 +171,7 @@
   function setDrift(on) {
     st.drift = on;
     btnDrift.setAttribute('aria-pressed', String(on));
-    if (on) { st.lastWrite = st.target / S.T.total * st.max; }
+    if (on) { st.lastWrite = st.target / S.U * st.max; }
   }
 
   function onScroll() {
@@ -177,7 +179,7 @@
     const y = window.scrollY || document.documentElement.scrollTop || 0;
     if (st.drift && M.abs(y - st.lastWrite) < 3) return;
     if (st.drift) setDrift(false);
-    st.target = clamp(y / st.max, 0, 1) * S.T.total;
+    st.target = clamp(y / st.max, 0, 1) * S.U;
   }
 
   /* ---------- the loop ---------- */
@@ -191,30 +193,31 @@
 
     /* drift writes the scroll position; smoothing eases v toward it */
     if (st.drift && !st.replaying) {
-      st.target = M.min(S.T.total, st.target + SB.kf(st.target, DRIFT) * dt);
-      st.lastWrite = st.target / S.T.total * st.max;
+      const hd = S.holdAt(st.target);
+      st.target = M.min(S.U, st.target + (hd ? hd.speed : SB.kf(S.vOf(st.target), DRIFT)) * dt);
+      st.lastWrite = st.target / S.U * st.max;
       window.scrollTo(0, st.lastWrite);
-      if (st.target >= S.T.total - 0.001) { st.wasDrift = true; setDrift(false); }
+      if (st.target >= S.U - 0.001) { st.wasDrift = true; setDrift(false); }
     }
     const idle = st.introOn ? 0.05 * (0.5 + 0.5 * M.sin(st.time * 0.22)) : 0;
     const goal = st.target + idle;
-    let dv = (goal - st.v) * (1 - M.exp(-dt * 5.5));
-    const mx = 3 * dt; dv = clamp(dv, -mx, mx);
-    if (M.abs(goal - st.v) < 1e-4) dv = goal - st.v;
-    st.v += dv;
+    let du = (goal - st.u) * (1 - M.exp(-dt * 5.5));
+    const mx = 3 * dt; du = clamp(du, -mx, mx);
+    if (M.abs(goal - st.u) < 1e-4) du = goal - st.u;
+    st.u += du; st.v = S.vOf(st.u);
 
     /* fade for the replay jump */
     if (st.fadeDir !== 0) {
       st.fade = clamp(st.fade + st.fadeDir * dt / (st.fadeDir > 0 ? 0.7 : 1.0), 0, 1);
       if (st.fadeDir > 0 && st.fade >= 1) {
-        st.fadeDir = -1; st.target = 0; st.v = 0; st.lastWrite = 0; window.scrollTo(0, 0);
+        st.fadeDir = -1; st.target = 0; st.v = 0; st.u = 0; st.lastWrite = 0; window.scrollTo(0, 0);
         if (st.wasDrift) { setDrift(true); st.wasDrift = false; }
         st.replaying = false;
       } else if (st.fadeDir < 0 && st.fade <= 0) st.fadeDir = 0;
     }
 
     const r = render(st.v, st.time);
-    updateAll(st.v);
+    updateAll(st.v, st.u);
     audioTick(st.v, r.T, dt);
 
     /* slow grain shimmer: move the pattern about a dozen times a second */
@@ -263,7 +266,7 @@
   });
   btnDrift.addEventListener('click', () => {
     if (st.drift) { setDrift(false); return; }
-    if (st.target >= S.T.total - 0.05) { st.wasDrift = true; replay(); return; }
+    if (st.target >= S.U - 0.05) { st.wasDrift = true; replay(); return; }
     setDrift(true);
   });
   btnReplay.addEventListener('click', () => { st.wasDrift = st.wasDrift || false; replay(); });
@@ -287,7 +290,7 @@
 
   /* ---------- helpers for testing ---------- */
   SB.snap = (v, t) => {
-    st.frozen = true; st.v = st.target = v; st.time = t == null ? 6 : t; st.fade = 0; st.fadeDir = 0;
+    st.frozen = true; st.v = v; st.u = st.target = S.uOf(v); st.time = t == null ? 6 : t; st.fade = 0; st.fadeDir = 0;
     stamp.style.transition = 'none';
     if (Lg) {
       const r = render(v, st.time);
