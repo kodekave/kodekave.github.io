@@ -70,12 +70,12 @@
     { id: 'b1', v: [0.5, 0.98], pos: 'bl', html: 'In New York, it was 3:07 in the morning.' },
     { id: 'b2', v: [1.02, 1.7], pos: 'bl', html: '{she} was awake. She’d been awake a while, re-reading the same message.' },
     { id: 'b3', v: [1.9, 2.32], pos: 'bl', html: '<i>It said: Miss you. Can’t wait.</i>' },
-    { id: 'b4', v: [2.36, 2.98], pos: 'bl', html: 'It was the kindest thing a phone had ever said to her. She hated it a little.' },
-    { id: 'b5', v: [3.02, 3.5], pos: 'tl', html: 'Every message had to cross all of this first.' },
+    { id: 'b4', v: [2.36, 2.98], pos: 'bl', html: 'She meant it. It just never came with a plan.' },
+    { id: 'b5', v: [3.02, 3.5], pos: 'tl', html: 'Every “we’ll figure it out” had to cross all of this first.' },
     { id: 'b6', v: [4.78, 5.4], pos: 'bl', html: 'In Bangalore, half a world away, it was already the afternoon.' },
-    { id: 'b7', v: [5.5, 6.08], pos: 'bl', html: 'Up on a rooftop, {he} was looking at the same moon. It was faint, and embarrassed by the daylight.' },
-    { id: 'b8', v: [6.12, 6.72], pos: 'bl', html: 'Then, on an entirely ordinary Tuesday, he stopped looking at it and started looking at flights.' },
-    { id: 'b9', v: [6.76, 7.12], pos: 'bl', html: 'He didn’t tell her.' },
+    { id: 'b7', v: [5.5, 6.08], pos: 'bl', html: 'Before her, {he}’s world was grey. Then she walked in, and it turned to colour.' },
+    { id: 'b8', v: [6.12, 6.72], pos: 'bl', html: 'He’d stayed in his room for weeks. Today he climbed to the roof, to look at the same moon.' },
+    { id: 'b9', v: [6.76, 7.12], pos: 'bl', html: 'He couldn’t fly to her. So, in his head, he did.' },
     { id: 'f1', v: [7.45, 8.05], pos: 'tl', html: 'Somewhere over the ocean, he practised saying “hi” eleven different ways.' },
     { id: 'f2', v: [8.3, 8.9], pos: 'tl', html: 'The moon kept him company. It had been working both shifts for months.' },
     { id: 'f3', v: [9.1, 9.65], pos: 'tl', html: 'At dawn the sun came up the way it does in films: as if it had been told.' },
@@ -90,8 +90,67 @@
     { id: 'm8', v: [15.4, 15.85], pos: 'tc', html: 'The sun, being polite, looked away.' },
     { id: 'm9', v: [16.1, 16.65], pos: 'tc', html: '<i>(Some chapters don’t go on the internet.)</i>' },
     { id: 'm10', v: [16.95, 17.45], pos: 'bl', html: 'In the morning, the distance was exactly zero.' },
-    { id: 'm11', v: [17.5, 18.15], pos: 'bl', html: 'The sky between them was still there. They just didn’t have to cross it any more.' }
+    { id: 'm11', v: [17.5, 18.15], pos: 'bl', html: 'Everything fell into place when she was beside him. They just didn’t have to cross the sky any more.' }
   ];
+
+  /* holds: places where the picture stays almost still while the story looks back.
+     at = the story position (v) where the hold sits, len = how many screens of scrolling it lasts,
+     slope = how much the picture creeps on during it, speed = autoplay speed there.
+     u is the scroll position (v plus the holds); S.vOf and S.uOf convert. */
+  S.holds = [
+    { at: 1.715, len: 3.8, slope: 0.008, speed: 0.1 },   /* on her lawn, before the message: how they got here */
+    { at: 6.082, len: 5.6, slope: 0.005, speed: 0.1 }    /* on his roof: the colour, then the long quiet */
+  ];
+  (function () {
+    let off = 0;
+    for (const h of S.holds) { h.adv = h.len * h.slope; h.u0 = h.at + off; h.u1 = h.u0 + h.len; h.off = off; off += h.len - h.adv; }
+    S.U = S.T.total + off;
+    S.extra = off;
+  })();
+  S.vOf = (u) => {
+    for (const h of S.holds) {
+      if (u < h.u0) return u - h.off;
+      if (u <= h.u1) return h.at + (u - h.u0) * h.slope;
+    }
+    return u - S.extra;
+  };
+  S.uOf = (v) => {
+    for (const h of S.holds) {
+      if (v < h.at) return v + h.off;
+      if (v <= h.at + h.adv) return h.u0 + (v - h.at) / h.slope;
+    }
+    return v + S.extra;
+  };
+  S.holdAt = (u) => S.holds.find((h) => u >= h.u0 && u <= h.u1) || null;
+
+  /* the world loses its colour when he is alone and gets it back with her: 1 is full colour */
+  S.sat = (v, u) => {
+    const sm = SB.smooth, rg = SB.range, h = S.holds[1];
+    const grey = sm(rg(v, 5.3, 5.45)) * (1 - sm(rg(v, 5.52, 6.05)));
+    const drain = sm(rg(u, h.u0 + 3.76, h.u0 + 5.2)) * (1 - sm(rg(v, 7.0, 7.4)));
+    return 1 - 0.88 * grey - 0.7 * drain;
+  };
+
+  /* a beat inside a hold: a and z are screens from the start of that hold */
+  const HB = (k, a, z, pos, html) => {
+    const h = S.holds[k];
+    S.beats.push({ id: 'h' + k + '_' + S.beats.length, v: [h.u0 + a, h.u0 + z], u: true, ord: h.at + a * 0.001, pos, html });
+  };
+  HB(0, 0.15, 0.6, 'bl', 'It hadn’t always been this far.');
+  HB(0, 0.68, 1.3, 'bl', 'In Bangalore she used to skip the office just to sit on his bedroom floor, laptops open, working side by side.');
+  HB(0, 1.38, 1.9, 'bl', 'He fed her, sometimes. When he was ill, she looked after him.');
+  HB(0, 1.98, 2.5, 'bl', 'Then the chance she’d always wanted came. Eighteen months, in New York.');
+  HB(0, 2.58, 3.28, 'bl', 'On the way to the airport she asked, “Am I doing the right thing?” He said, “Yes. This is you. This is what you have to do.”');
+  HB(0, 3.34, 3.78, 'bl', 'He meant it. He was proud of her, and already lonely.');
+  HB(1, 0.1, 0.6, 'bl', 'His friends came back. His birthdays got loud again.');
+  HB(1, 0.66, 1.2, 'bl', 'He found a job. Every day he tried to be better, for her.');
+  HB(1, 1.26, 1.9, 'bl', 'Doors kept opening and the dots kept connecting. It only ever happened when she was beside him.');
+  HB(1, 1.96, 2.4, 'bl', 'Then she flew, and the sky got very long.');
+  HB(1, 2.46, 2.95, 'bl', 'In December they got ten days. Then the fights, and a long, loud quiet.');
+  HB(1, 3.01, 3.7, 'bl', 'He wanted to sit down and plan it, like adults. She said, “We’ll figure it out.” That was the whole plan.');
+  HB(1, 3.76, 4.3, 'bl', 'The house stopped feeling like his. He lived in cafés and at other people’s desks.');
+  HB(1, 4.36, 4.9, 'bl', 'Then even that ended. The applications came back as no, one by one, and the colour began to drain.');
+  HB(1, 4.96, 5.55, 'bl', 'He asked her only this: “If this is the right thing, who is it helping?”');
 
   /* the little numbers. The first is the real count; the other two grow with it and are jokes */
   (function () {
